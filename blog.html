@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Blog & Insights | Yash Prajapati</title>
+    <meta name="description"
+        content="Technical articles, engineering insights, .NET Core architectures, SCADA integrations, multi-threading, and web development tutorials by Yash Prajapati.">
+    <meta name="keywords"
+        content=".NET 10, ASP.NET Core, C# Multi-threading, SCADA, Software Architecture, Web Development Tutorials, Yash Prajapati Blog">
+    <meta name="author" content="Yash Prajapati">
+    <link rel="canonical" href="https://ysprajapti.github.io/blog.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ysprajapti.github.io/blog.html">
+    <meta property="og:title" content="Technical Blog & Insights | Yash Prajapati">
+    <meta property="og:description"
+        content="Explore engineering articles, .NET architecture deep-dives, C# performance optimization, and software development guides.">
+    <meta property="og:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/blog.html">
+    <meta property="twitter:title" content="Technical Blog & Insights | Yash Prajapati">
+    <meta property="twitter:description"
+        content="Explore engineering articles, .NET architecture deep-dives, C# performance optimization, and software development guides.">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+
+    <!-- RSS Feed Link -->
+    <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="rss.xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html#home" class="logo">Yash <span>Prajapati</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header Section -->
+    <header class="blog-hero section">
+        <div class="ai-bg-grid"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <div class="container blog-hero-content">
+            <div class="hero-badge fade-in visible">
+                <i class="fas fa-newspaper"></i> Engineering Articles & Insights
+            </div>
+            <h1 class="blog-hero-title">Technical Blog</h1>
+            <p class="blog-hero-description">
+                Deep dives into <strong>.NET Core Architecture</strong>, <strong>C# Multi-threading</strong>, <strong>SCADA Integrations</strong>, <strong>Security Audits</strong>, and software engineering best practices.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="blog-search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="blog-search-input" placeholder="Search articles by keyword, title, or topic..." aria-label="Search articles">
+            </div>
+
+            <!-- Category / Tag Filter Buttons -->
+            <div class="tag-filters-wrapper">
+                <span class="filter-label"><i class="fas fa-filter"></i> Filter by Tag:</span>
+                <div class="tag-filters" id="tag-filters">
+                    <!-- Dynamic tag buttons injected by js/blog.js -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Blog Grid Section -->
+    <main class="section bg-light">
+        <div class="container">
+            <div class="blog-results-meta">
+                <span id="results-count" class="results-count">Loading articles...</span>
+                <a href="rss.xml" class="rss-link" target="_blank" title="Subscribe via RSS Feed"><i class="fas fa-rss"></i> RSS Feed</a>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="projects-grid" id="blog-posts-grid">
+                <!-- Articles dynamically injected by js/blog.js -->
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading articles...</p>
+                </div>
+            </div>
+
+            <!-- Pagination Container -->
+            <div class="pagination-container" id="pagination-container">
+                <!-- Pagination buttons injected by js/blog.js -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yash Prajapati. All rights reserved. | .NET Developer & Solution Architect</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+
+</html>

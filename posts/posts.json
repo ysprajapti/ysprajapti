@@ -1,0 +1,24 @@
+[
+  {
+    "title": ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development",
+    "slug": "dotnet-evolution-with-ai",
+    "date": "2026-07-26",
+    "author": "Yash Prajapati",
+    "readingTime": "7 min read",
+    "featuredImage": "images/tech-blog.png",
+    "description": "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.",
+    "tags": [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"],
+    "category": "AI & .NET Development"
+  },
+  {
+    "title": "Building My Portfolio with GitHub Pages",
+    "slug": "building-my-portfolio-with-github-pages",
+    "date": "2026-07-25",
+    "author": "Yash Prajapati",
+    "readingTime": "6 min read",
+    "featuredImage": "images/tech-blog.png",
+    "description": "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.",
+    "tags": [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"],
+    "category": "Web Development"
+  }
+]

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article | Yash Prajapati</title>
+    <meta name="description" content="Technical article by Yash Prajapati - Senior .NET Developer & Solution Architect.">
+    <meta name="author" content="Yash Prajapati">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Article | Yash Prajapati">
+    <meta property="og:description" content="Technical article by Yash Prajapati.">
+    <meta property="og:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Article | Yash Prajapati">
+    <meta property="twitter:description" content="Technical article by Yash Prajapati.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Prism.js Syntax Highlighting CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html#home" class="logo">Yash <span>Prajapati</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post Article Header -->
+    <header class="post-header section">
+        <div class="ai-bg-grid"></div>
+        <div class="glow-orb orb-1"></div>
+
+        <div class="container post-header-content">
+            <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Articles</a>
+
+            <div class="post-meta-badges" id="post-tags">
+                <!-- Tag badges injected by js/post.js -->
+            </div>
+
+            <h1 id="post-title" class="post-header-title">Loading Article...</h1>
+
+            <div class="post-author-bar">
+                <div class="author-avatar">
+                    <img src="img-2.png" alt="Yash Prajapati Avatar" class="author-img">
+                </div>
+                <div class="author-info">
+                    <span id="post-author" class="author-name">Yash Prajapati</span>
+                    <div class="post-date-row">
+                        <span><i class="far fa-calendar-alt"></i> <span id="post-date">July 25, 2026</span></span>
+                        <span class="meta-dot">&bull;</span>
+                        <span><i class="far fa-clock"></i> <span id="post-reading-time">5 min read</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Image Hero -->
+            <div class="post-hero-image-container">
+                <img id="post-hero-image" src="images/tech-blog.png" alt="Article Featured Image" class="post-hero-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Post Content Layout (TOC + Article Body) -->
+    <main class="section bg-light">
+        <div class="container post-layout">
+            
+            <!-- Sticky Sidebar: Table of Contents & Social Share -->
+            <aside class="post-sidebar">
+                <div class="sticky-sidebar-inner">
+                    
+                    <!-- Table of Contents -->
+                    <div class="toc-card" id="toc-container">
+                        <h3><i class="fas fa-list-ol"></i> Table of Contents</h3>
+                        <ul id="toc-list" class="toc-list">
+                            <!-- Injected by js/post.js -->
+                        </ul>
+                    </div>
+
+                    <!-- Share Article Card -->
+                    <div class="share-card">
+                        <h3><i class="fas fa-share-alt"></i> Share Article</h3>
+                        <div class="share-buttons">
+                            <a href="#" id="share-linkedin" target="_blank" class="share-btn linkedin-btn" aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="#" id="share-twitter" target="_blank" class="share-btn twitter-btn" aria-label="Share on Twitter">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <button id="share-copy" class="share-btn copy-btn" aria-label="Copy Article Link">
+                                <i class="fas fa-link"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Article Body Content -->
+            <article class="post-article-content">
+                <div id="post-body" class="markdown-body">
+                    <!-- Markdown rendered HTML injected here by js/post.js -->
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading article content...</p>
+                    </div>
+                </div>
+
+                <!-- Previous / Next Navigation Cards -->
+                <div class="post-nav-container">
+                    <div id="prev-post-btn" class="nav-btn-wrapper"></div>
+                    <div id="next-post-btn" class="nav-btn-wrapper"></div>
+                </div>
+
+                <!-- Related Articles Section -->
+                <section class="related-posts-section" id="related-posts-section">
+                    <h3 class="related-section-title"><i class="fas fa-layer-group"></i> Related Articles</h3>
+                    <div class="projects-grid" id="related-posts">
+                        <!-- Injected dynamically by js/post.js -->
+                    </div>
+                </section>
+
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yash Prajapati. All rights reserved. | .NET Developer & Solution Architect</p>
+        </div>
+    </footer>
+
+    <!-- External Libraries: Marked.js & Prism.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+
+    <script src="script.js"></script>
+    <script src="js/post.js"></script>
+</body>
+
+</html>
