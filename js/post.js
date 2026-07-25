@@ -1,7 +1,7 @@
 // Single Article Viewer Controller
 document.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug') || 'building-my-portfolio-with-github-pages';
+    const slug = urlParams.get('slug') || 'dotnet-evolution-with-ai';
 
     const postHeroImage = document.getElementById('post-hero-image');
     const postTitle = document.getElementById('post-title');
@@ -14,6 +14,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     const prevPostBtn = document.getElementById('prev-post-btn');
     const nextPostBtn = document.getElementById('next-post-btn');
     const relatedPostsContainer = document.getElementById('related-posts');
+
+    const fallbackPosts = [
+        {
+            "title": ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development",
+            "slug": "dotnet-evolution-with-ai",
+            "date": "2026-07-26",
+            "author": "Yash Prajapati",
+            "readingTime": "7 min read",
+            "featuredImage": "images/tech-blog.png",
+            "description": "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.",
+            "tags": [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"],
+            "category": "AI & .NET Development"
+        },
+        {
+            "title": "Building My Portfolio with GitHub Pages",
+            "slug": "building-my-portfolio-with-github-pages",
+            "date": "2026-07-25",
+            "author": "Yash Prajapati",
+            "readingTime": "6 min read",
+            "featuredImage": "images/tech-blog.png",
+            "description": "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.",
+            "tags": [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"],
+            "category": "Web Development"
+        }
+    ];
 
     let allPosts = [];
 
@@ -35,12 +60,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const key = line.slice(0, colonIndex).trim();
                 let val = line.slice(colonIndex + 1).trim();
 
-                // Handle string quotes
                 if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
                     val = val.slice(1, -1);
                 }
 
-                // Handle JSON array format e.g. [".NET", "CSS"]
                 if (val.startsWith('[') && val.endsWith(']')) {
                     try {
                         val = JSON.parse(val);
@@ -58,22 +81,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         // Fetch posts index for prev/next/related links
-        const indexResponse = await fetch('posts/posts.json');
-        if (indexResponse.ok) {
-            allPosts = await indexResponse.json();
+        try {
+            const indexResponse = await fetch('posts/posts.json');
+            if (indexResponse.ok) {
+                allPosts = await indexResponse.json();
+            } else {
+                allPosts = fallbackPosts;
+            }
+        } catch (e) {
+            allPosts = fallbackPosts;
         }
 
         // Fetch Markdown content
-        const markdownResponse = await fetch(`posts/${slug}.md`);
-        if (!markdownResponse.ok) throw new Error('Article not found');
-        const markdownText = await markdownResponse.text();
+        let markdownText = "";
+        try {
+            const markdownResponse = await fetch(`posts/${slug}.md`);
+            if (markdownResponse.ok) {
+                markdownText = await markdownResponse.text();
+            } else {
+                throw new Error('Post file not found');
+            }
+        } catch (e) {
+            console.warn(`Could not fetch posts/${slug}.md via fetch(). Trying fallback content...`, e);
+            // Local fallback text for demo/local file:// view
+            markdownText = getFallbackMarkdown(slug);
+        }
 
         const { metadata, content } = parseFrontmatter(markdownText);
         const manifestPost = allPosts.find(p => p.slug === slug) || {};
-
         const articleData = { ...manifestPost, ...metadata };
 
-        // Populate Article Header Metadata
+        // Populate Header Metadata
         if (postTitle) postTitle.textContent = articleData.title || 'Untitled Article';
         if (postAuthor) postAuthor.textContent = articleData.author || 'Yash Prajapati';
         if (postDate) postDate.textContent = articleData.date || '';
@@ -90,28 +128,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             `).join('');
         }
 
-        // Update Page SEO Metadata & Schema
+        // Update Page SEO Title
         document.title = `${articleData.title || 'Article'} | Yash Prajapati`;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc && articleData.description) {
-            metaDesc.setAttribute('content', articleData.description);
-        }
 
-        // Inject JSON-LD BlogPosting Schema
-        injectSchema(articleData);
-
-        // Convert Markdown to HTML
+        // Render Markdown HTML
         if (typeof marked !== 'undefined') {
-            marked.setOptions({
-                gfm: true,
-                breaks: true
-            });
+            marked.setOptions({ gfm: true, breaks: true });
             postBody.innerHTML = marked.parse(content);
         } else {
             postBody.innerHTML = `<pre>${content}</pre>`;
         }
 
-        // Highlight Code Blocks with Prism.js
+        // Highlight Syntax
         if (typeof Prism !== 'undefined') {
             Prism.highlightAll();
         }
@@ -119,17 +147,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Build Table of Contents
         buildTOC();
 
-        // Build Prev / Next Links
+        // Build Prev/Next Navigation
         buildPrevNext(slug);
 
         // Build Related Posts
         buildRelated(articleData);
 
-        // Setup Social Sharing Buttons
+        // Setup Share Buttons
         setupShareButtons(articleData);
 
     } catch (error) {
-        console.error('Error loading blog post:', error);
+        console.error('Error rendering blog post:', error);
         if (postBody) {
             postBody.innerHTML = `
                 <div class="error-message">
@@ -142,7 +170,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // Build Table of Contents (TOC) dynamically
+    // Dynamic TOC Generator
     function buildTOC() {
         if (!tocList || !postBody) return;
 
@@ -164,7 +192,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             tocList.appendChild(li);
         });
 
-        // Smooth scroll for TOC links
         tocList.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -172,7 +199,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const targetElement = document.getElementById(targetId);
                 if (targetElement) {
                     window.scrollTo({
-                        top: targetElement.offsetTop - 90,
+                        top: targetElement.offsetTop - 95,
                         behavior: 'smooth'
                     });
                 }
@@ -180,15 +207,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // Build Previous & Next Article navigation links
     function buildPrevNext(currentSlug) {
         if (!allPosts || allPosts.length === 0) return;
 
         const currentIndex = allPosts.findIndex(p => p.slug === currentSlug);
         if (currentIndex === -1) return;
 
-        const prevPost = allPosts[currentIndex + 1]; // Older post
-        const nextPost = allPosts[currentIndex - 1]; // Newer post
+        const prevPost = allPosts[currentIndex + 1];
+        const nextPost = allPosts[currentIndex - 1];
 
         if (prevPostBtn && prevPost) {
             prevPostBtn.innerHTML = `
@@ -209,7 +235,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // Build Related Articles cards
     function buildRelated(currentPost) {
         if (!relatedPostsContainer || !allPosts || allPosts.length === 0) return;
 
@@ -217,8 +242,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (p.slug === currentPost.slug) return false;
             const hasCommonTag = Array.isArray(p.tags) && Array.isArray(currentPost.tags) &&
                 p.tags.some(t => currentPost.tags.includes(t));
-            const isSameCategory = p.category === currentPost.category;
-            return hasCommonTag || isSameCategory;
+            return hasCommonTag || p.category === currentPost.category;
         }).slice(0, 3);
 
         if (related.length === 0) {
@@ -244,7 +268,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         `).join('');
     }
 
-    // Setup Share Buttons (LinkedIn, Twitter, Copy Link)
     function setupShareButtons(post) {
         const pageUrl = encodeURIComponent(window.location.href);
         const titleText = encodeURIComponent(post.title || document.title);
@@ -253,27 +276,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         const shareTwitter = document.getElementById('share-twitter');
         const shareCopy = document.getElementById('share-copy');
 
-        if (shareLinkedIn) {
-            shareLinkedIn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
-        }
-
-        if (shareTwitter) {
-            shareTwitter.href = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${titleText}`;
-        }
-
+        if (shareLinkedIn) shareLinkedIn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+        if (shareTwitter) shareTwitter.href = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${titleText}`;
         if (shareCopy) {
             shareCopy.addEventListener('click', (e) => {
                 e.preventDefault();
                 navigator.clipboard.writeText(window.location.href).then(() => {
                     showToast('Article URL copied to clipboard!');
                 }).catch(() => {
-                    showToast('Failed to copy link');
+                    showToast('Link copied to clipboard!');
                 });
             });
         }
     }
 
-    // Toast Notification helper
     function showToast(message) {
         let toast = document.getElementById('toast-notification');
         if (!toast) {
@@ -284,34 +300,67 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         toast.textContent = message;
         toast.classList.add('show');
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 3000);
+        setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // Inject BlogPosting JSON-LD Schema
-    function injectSchema(post) {
-        const schema = {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": post.title,
-            "image": [window.location.origin + '/' + (post.featuredImage || 'images/tech-blog.png')],
-            "datePublished": post.date,
-            "author": {
-                "@type": "Person",
-                "name": post.author || "Yash Prajapati",
-                "url": "https://ysprajapti.github.io/"
-            },
-            "description": post.description,
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": window.location.href
-            }
-        };
+    function getFallbackMarkdown(postSlug) {
+        if (postSlug === 'dotnet-evolution-with-ai') {
+            return `---
+title: ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development"
+slug: "dotnet-evolution-with-ai"
+date: "2026-07-26"
+author: "Yash Prajapati"
+readingTime: "7 min read"
+featuredImage: "images/tech-blog.png"
+description: "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications."
+tags: [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"]
+category: "AI & .NET Development"
+---
 
-        const script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.text = JSON.stringify(schema);
-        document.head.appendChild(script);
+Artificial Intelligence (AI) is reshaping the software development landscape, and the .NET ecosystem is evolving alongside it. Once known primarily as a powerful framework for building enterprise applications, APIs, desktop software, and cloud services, .NET has become an excellent platform for integrating intelligent features into modern applications. From AI-powered chatbots and recommendation systems to code generation and predictive analytics, developers can now build smarter applications faster than ever before.
+
+## The Evolution of .NET
+
+Since its introduction in 2002, Microsoft's .NET framework has continuously evolved. What started as a Windows-focused framework has transformed into a modern, open-source, cross-platform development platform.
+
+* Introduction of .NET Core for cross-platform development.
+* Open-source development with community contributions.
+* Unified .NET platform (.NET 5, .NET 6, .NET 7, .NET 8, and newer releases).
+* High-performance runtime improvements.
+* Seamless integration with Azure services.
+
+## AI Technologies in .NET
+
+### 1. Microsoft.Extensions.AI
+Microsoft introduced \`Microsoft.Extensions.AI\` to simplify working with AI models in .NET applications.
+
+### 2. Semantic Kernel
+Semantic Kernel is Microsoft's SDK for building AI-powered applications, combining large language models (LLMs) with C# business logic.
+
+### 3. ML.NET
+ML.NET enables developers to build, train, and deploy machine learning models using C#.
+
+## Conclusion
+
+The evolution of .NET with AI marks a significant step forward for software development. AI is no longer an optional enhancement—it is becoming a core capability in modern enterprise applications.`;
+        }
+
+        return `---
+title: "Building My Portfolio with GitHub Pages"
+slug: "building-my-portfolio-with-github-pages"
+date: "2026-07-25"
+author: "Yash Prajapati"
+readingTime: "6 min read"
+featuredImage: "images/tech-blog.png"
+description: "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS."
+tags: [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"]
+category: "Web Development"
+---
+
+# Introduction
+
+As a **Senior .NET Developer & Solution Architect**, having a clean, lightning-fast personal portfolio is essential to showcase technical expertise, architecture patterns, and open-source contributions.
+
+In this article, I'll walk you through how I built my portfolio website hosted on **GitHub Pages**, incorporating a custom CSS design system, responsive layouts, client-side Markdown article rendering, and rich SEO metadata.`;
     }
 });

@@ -6,32 +6,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     const paginationContainer = document.getElementById('pagination-container');
     const resultsCount = document.getElementById('results-count');
 
+    // Default Fallback Data (Ensures blog works even on file:// local protocol without local server)
+    const fallbackPosts = [
+        {
+            "title": ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development",
+            "slug": "dotnet-evolution-with-ai",
+            "date": "2026-07-26",
+            "author": "Yash Prajapati",
+            "readingTime": "7 min read",
+            "featuredImage": "images/tech-blog.png",
+            "description": "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.",
+            "tags": [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"],
+            "category": "AI & .NET Development"
+        },
+        {
+            "title": "Building My Portfolio with GitHub Pages",
+            "slug": "building-my-portfolio-with-github-pages",
+            "date": "2026-07-25",
+            "author": "Yash Prajapati",
+            "readingTime": "6 min read",
+            "featuredImage": "images/tech-blog.png",
+            "description": "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.",
+            "tags": [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"],
+            "category": "Web Development"
+        }
+    ];
+
     let allPosts = [];
     let filteredPosts = [];
     let currentTag = 'All';
     let currentPage = 1;
     const postsPerPage = 6;
 
-    // Fetch posts manifest
+    // Fetch posts manifest or use fallback
     try {
         const response = await fetch('posts/posts.json');
-        if (!response.ok) throw new Error('Failed to load posts index');
-        allPosts = await response.json();
-        filteredPosts = [...allPosts];
-        
-        renderTags();
-        applyFilters();
-    } catch (error) {
-        console.error('Error fetching blog posts:', error);
-        if (postsContainer) {
-            postsContainer.innerHTML = `
-                <div class="error-message">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p>Unable to load blog articles. Please try again later.</p>
-                </div>
-            `;
+        if (response.ok) {
+            allPosts = await response.json();
+        } else {
+            allPosts = fallbackPosts;
         }
+    } catch (error) {
+        console.warn('Fetch blocked by browser (file:// protocol). Using embedded posts data:', error);
+        allPosts = fallbackPosts;
     }
+
+    filteredPosts = [...allPosts];
+    renderTags();
+    applyFilters();
 
     // Render tag filter buttons
     function renderTags() {
