@@ -2,7 +2,7 @@
   "siteName": "Yash Prajapati",
   "siteTitle": "Yash Prajapati | .NET Developer & Solution Architect",
   "siteDescription": "Technical articles, engineering insights, .NET Core architectures, SCADA integrations, multi-threading, and web development guides by Yash Prajapati.",
-  "baseUrl": "https://ysprajapti.github.io/ysprajapti/",
+  "baseUrl": "/",
   "defaultImage": "images/tech-blog.png",
   "author": {
     "name": "Yash Prajapati",
