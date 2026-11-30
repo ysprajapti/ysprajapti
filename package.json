@@ -1,0 +1,17 @@
+{
+  "name": "ysprajapti-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio + Markdown blog for GitHub Pages. Posts are published from GitHub Issues.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "validate": "node tools/validate.mjs",
+    "publish:issue": "node tools/publish-from-issue.mjs",
+    "stamp": "node tools/stamp-site-urls.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.3.0"
+  }
+}

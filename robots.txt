@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ysprajapti.github.io/ysprajapti/sitemap.xml

@@ -4,29 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the stored theme before first paint (prevents dark-mode flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
     <title>Technical Blog & Insights | Yash Prajapati</title>
     <meta name="description"
         content="Technical articles, engineering insights, .NET Core architectures, SCADA integrations, multi-threading, and web development tutorials by Yash Prajapati.">
     <meta name="keywords"
         content=".NET 10, ASP.NET Core, C# Multi-threading, SCADA, Software Architecture, Web Development Tutorials, Yash Prajapati Blog">
     <meta name="author" content="Yash Prajapati">
-    <link rel="canonical" href="https://ysprajapti.github.io/blog.html">
+    <link rel="canonical" href="https://ysprajapti.github.io/ysprajapti/blog.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ysprajapti.github.io/blog.html">
+    <meta property="og:url" content="https://ysprajapti.github.io/ysprajapti/blog.html">
     <meta property="og:title" content="Technical Blog & Insights | Yash Prajapati">
     <meta property="og:description"
         content="Explore engineering articles, .NET architecture deep-dives, C# performance optimization, and software development guides.">
-    <meta property="og:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+    <meta property="og:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ysprajapti.github.io/blog.html">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/ysprajapti/blog.html">
     <meta property="twitter:title" content="Technical Blog & Insights | Yash Prajapati">
     <meta property="twitter:description"
         content="Explore engineering articles, .NET architecture deep-dives, C# performance optimization, and software development guides.">
-    <meta property="twitter:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
 
     <!-- RSS Feed Link -->
     <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="rss.xml">
@@ -46,7 +58,7 @@
     <nav class="navbar">
         <div class="container nav-content">
             <a href="index.html#home" class="logo">Yash <span>Prajapati</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="index.html#home">Home</a></li>
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#skills">Skills</a></li>
@@ -56,11 +68,12 @@
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
             <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
-                <i class="fas fa-sun"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
             </button>
-            <div class="menu-btn" aria-label="Toggle navigation menu">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
@@ -126,6 +139,8 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="posts/fallback.js"></script>
+    <script src="js/content.js"></script>
     <script src="js/blog.js"></script>
 </body>
 

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the stored theme before first paint (prevents dark-mode flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
+    <title>Building My Portfolio with GitHub Pages | Yash Prajapati</title>
+    <meta name="description" content="A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.">
+    <meta name="author" content="Yash Prajapati">
+    <meta name="keywords" content=".NET, GitHub Pages, WebDev, Architecture, CSS3">
+    <link rel="canonical" href="https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/">
+    <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="https://ysprajapti.github.io/ysprajapti/rss.xml">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/">
+    <meta property="og:title" content="Building My Portfolio with GitHub Pages">
+    <meta property="og:description" content="A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.">
+    <meta property="og:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
+    <meta property="article:published_time" content="2026-07-25">
+    <meta property="article:section" content="Web Development">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/">
+    <meta property="twitter:title" content="Building My Portfolio with GitHub Pages">
+    <meta property="twitter:description" content="A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building My Portfolio with GitHub Pages","description":"A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.","image":"https://ysprajapti.github.io/ysprajapti/images/tech-blog.png","datePublished":"2026-07-25","dateModified":"2026-07-25","author":{"@type":"Person","name":"Yash Prajapati"},"publisher":{"@type":"Person","name":"Yash Prajapati"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/"},"keywords":".NET, GitHub Pages, WebDev, Architecture, CSS3","articleSection":"Web Development"}</script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Prism.js Syntax Highlighting CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<body data-prerendered="true">
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="../../index.html#home" class="logo">Yash <span>Prajapati</span></a>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#experience">Experience</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../blog.html" class="active">Blog</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Post Article Header -->
+    <header class="post-header section">
+        <div class="ai-bg-grid"></div>
+        <div class="glow-orb orb-1"></div>
+
+        <div class="container post-header-content">
+            <a href="../../blog.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to All Articles</a>
+
+            <div class="post-meta-badges" id="post-tags">
+                <a href="../../blog.html?tag=.NET" class="post-tag-badge">.NET</a>
+                <a href="../../blog.html?tag=GitHub%20Pages" class="post-tag-badge">GitHub Pages</a>
+                <a href="../../blog.html?tag=WebDev" class="post-tag-badge">WebDev</a>
+                <a href="../../blog.html?tag=Architecture" class="post-tag-badge">Architecture</a>
+                <a href="../../blog.html?tag=CSS3" class="post-tag-badge">CSS3</a>
+            </div>
+
+            <h1 id="post-title" class="post-header-title">Building My Portfolio with GitHub Pages</h1>
+
+            <div class="post-author-bar">
+                <div class="author-avatar">
+                    <img src="../../img-2.png" alt="Yash Prajapati Avatar" class="author-img">
+                </div>
+                <div class="author-info">
+                    <span id="post-author" class="author-name">Yash Prajapati</span>
+                    <div class="post-date-row">
+                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i>
+                            <span id="post-date">Jul 25, 2026</span></span>
+                        <span class="meta-dot">&bull;</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i>
+                            <span id="post-reading-time">6 min read</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Image Hero -->
+            <div class="post-hero-image-container">
+                <img id="post-hero-image" src="../../images/tech-blog.png" alt="Building My Portfolio with GitHub Pages" class="post-hero-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Post Content Layout (TOC + Article Body) -->
+    <main class="section bg-light">
+        <div class="container post-layout">
+
+            <!-- Sticky Sidebar: Table of Contents & Social Share -->
+            <aside class="post-sidebar">
+                <div class="sticky-sidebar-inner">
+
+                    <div class="toc-card" id="toc-container">
+                        <h3><i class="fas fa-list-ol" aria-hidden="true"></i> Table of Contents</h3>
+                        <ul id="toc-list" class="toc-list">
+                            <li class="toc-item toc-h1"><a href="#introduction">Introduction</a></li>
+                            <li class="toc-item toc-h2"><a href="#1-why-github-pages-for-a-net-developer">1. Why GitHub Pages for a .NET Developer?</a></li>
+                            <li class="toc-item toc-h2"><a href="#2-system-architecture-tech-stack">2. System Architecture &amp; Tech Stack</a></li>
+                            <li class="toc-item toc-h2"><a href="#3-designing-a-modern-yellow-white-ai-theme">3. Designing a Modern Yellow &amp; White AI Theme</a></li>
+                            <li class="toc-item toc-h2"><a href="#4-markdown-driven-blog-system-without-a-backend">4. Markdown-Driven Blog System Without a Backend</a></li>
+                            <li class="toc-item toc-h2"><a href="#5-seo-optimization-schema-markup">5. SEO Optimization &amp; Schema Markup</a></li>
+                            <li class="toc-item toc-h2"><a href="#conclusion">Conclusion</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Share Article Card -->
+                    <div class="share-card">
+                        <h3><i class="fas fa-share-alt" aria-hidden="true"></i> Share Article</h3>
+                        <div class="share-buttons">
+                            <a href="#" id="share-linkedin" target="_blank" rel="noopener" class="share-btn linkedin-btn" aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                            </a>
+                            <a href="#" id="share-twitter" target="_blank" rel="noopener" class="share-btn twitter-btn" aria-label="Share on Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i> Twitter
+                            </a>
+                            <button id="share-copy" class="share-btn copy-btn" type="button" aria-label="Copy Article Link">
+                                <i class="fas fa-link" aria-hidden="true"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Article Body Content -->
+            <article class="post-article-content">
+                <div id="post-body" class="markdown-body">
+<h1 id="introduction">Introduction</h1>
+<p>As a <strong>Senior .NET Developer &amp; Solution Architect</strong>, having a clean, lightning-fast personal portfolio is essential to showcase technical expertise, architecture patterns, and open-source contributions.</p>
+<p>In this article, I&#39;ll walk you through how I built my portfolio website hosted on <strong>GitHub Pages</strong>, incorporating a custom CSS design system, responsive layouts, client-side Markdown article rendering, and rich SEO metadata.</p>
+<blockquote>
+<p><strong>Key Takeaway</strong>: Hosting a portfolio on GitHub Pages with static HTML5, CSS3, and client-side Markdown rendering eliminates server maintenance, costs nothing, and delivers near-instant page load times.</p>
+</blockquote>
+<hr>
+<h2 id="1-why-github-pages-for-a-net-developer">1. Why GitHub Pages for a .NET Developer?</h2>
+<p>While my day-to-day engineering revolves around <strong>.NET 8/10 Core</strong>, <strong>ASP.NET Core Web APIs</strong>, and <strong>SCADA systems</strong>, choosing GitHub Pages for portfolio hosting offers several key advantages:</p>
+<ol>
+<li><strong>Zero Hosting Costs</strong>: Free SSL certificate and global CDN distribution.</li>
+<li><strong>Git-Native Workflow</strong>: Pushing a commit automatically triggers GitHub Actions to deploy updates.</li>
+<li><strong>High Performance</strong>: Pre-rendered static assets load in under <strong>500ms</strong> worldwide.</li>
+<li><strong>Markdown Integration</strong>: Technical documentation and blogs can be managed entirely as <code>.md</code> files.</li>
+</ol>
+<hr>
+<h2 id="2-system-architecture-tech-stack">2. System Architecture &amp; Tech Stack</h2>
+<p>Here is an overview of the stack powering this website:</p>
+<ul>
+<li><strong>Core Structure</strong>: HTML5 Semantic Elements (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>).</li>
+<li><strong>Styling &amp; Theme</strong>: Vanilla CSS3 using custom CSS properties (<code>:root</code>) for instant Light/Dark mode toggling.</li>
+<li><strong>Typography</strong>: Google Fonts (<code>Outfit</code> for headlines, <code>Plus Jakarta Sans</code> for body copy).</li>
+<li><strong>Blog Engine</strong>: Markdown rendering via <code>Marked.js</code> and syntax highlighting via <code>Prism.js</code>.</li>
+<li><strong>Search &amp; Filtering</strong>: Client-side JavaScript filtering on a local JSON manifest (<code>posts.json</code>).</li>
+</ul>
+<pre><code class="language-csharp">// Example: .NET 8 Background Worker Service for Data Processing
+public class SensorTelemetryWorker : BackgroundService
+{
+    private readonly ILogger&lt;SensorTelemetryWorker&gt; _logger;
+
+    public SensorTelemetryWorker(ILogger&lt;SensorTelemetryWorker&gt; logger)
+    {
+        _logger = logger;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            _logger.LogInformation(&quot;Processing SCADA sensor telemetry at: {time}&quot;, DateTimeOffset.Now);
+            await Task.Delay(5000, stoppingToken);
+        }
+    }
+}
+</code></pre>
+<hr>
+<h2 id="3-designing-a-modern-yellow-white-ai-theme">3. Designing a Modern Yellow &amp; White AI Theme</h2>
+<p>A great developer portfolio must captivate visitors immediately. I chose a <strong>Yellow and White AI-inspired aesthetic</strong> for Light Mode, paired with a sleek <strong>Dark Slate &amp; Yellow Glow</strong> mode for night viewing.</p>
+<p>Here is a snippet of the CSS variables powering the theme:</p>
+<pre><code class="language-css">:root {
+    /* Default Theme: Yellow &amp; White */
+    --bg-color: #ffffff;
+    --bg-surface: #fafaf7;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-primary: #eab308; /* Rich Gold */
+    --accent-bright: #facc15;  /* Electric Yellow */
+    --border-color: rgba(234, 179, 8, 0.35);
+}
+
+body.dark-mode {
+    /* Dark Mode: Slate &amp; Yellow Neon */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --accent-primary: #facc15;
+    --border-color: #334155;
+}
+</code></pre>
+<hr>
+<h2 id="4-markdown-driven-blog-system-without-a-backend">4. Markdown-Driven Blog System Without a Backend</h2>
+<p>To write articles easily, I implemented a static Markdown reader. When a visitor navigates to an article page (<code>post.html?slug=building-my-portfolio-with-github-pages</code>), the client-side script performs three steps:</p>
+<ol>
+<li><strong>Fetches the <code>.md</code> file</strong> via HTTP <code>fetch()</code>.</li>
+<li><strong>Parses YAML Frontmatter</strong> to extract metadata (Title, Author, Date, Tags).</li>
+<li><strong>Renders HTML &amp; Code Syntax</strong>: Converts Markdown to HTML using <code>Marked.js</code> and applies C# / SQL / JS highlighting with <code>Prism.js</code>.</li>
+</ol>
+<pre><code class="language-javascript">// Lightweight Frontmatter Parser
+function parseFrontmatter(text) {
+    const frontmatterRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/;
+    const match = text.match(frontmatterRegex);
+    
+    if (!match) return { metadata: {}, content: text };
+
+    const metadataLines = match[1].split(&#39;\n&#39;);
+    const metadata = {};
+
+    metadataLines.forEach(line =&gt; {
+        const [key, ...valueParts] = line.split(&#39;:&#39;);
+        if (key &amp;&amp; valueParts.length) {
+            let value = valueParts.join(&#39;:&#39;).trim().replace(/^[&quot;&#39;]|[&quot;&#39;]$/g, &#39;&#39;);
+            metadata[key.trim()] = value;
+        }
+    });
+
+    return { metadata, content: match[2] };
+}
+</code></pre>
+<hr>
+<h2 id="5-seo-optimization-schema-markup">5. SEO Optimization &amp; Schema Markup</h2>
+<p>To ensure high visibility on search engines, every article automatically generates structured data:</p>
+<ul>
+<li><strong>JSON-LD <code>BlogPosting</code> Schema</strong>: Helps Google index article titles, authors, and publication dates.</li>
+<li><strong>Open Graph Meta Tags</strong>: Custom titles and preview images for sharing on LinkedIn and Twitter.</li>
+<li><strong>Canonical Links</strong>: Prevents duplicate content issues.</li>
+</ul>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>Building this portfolio with GitHub Pages and a Markdown blog engine has provided a seamless platform to share technical tutorials, SCADA architecture patterns, and C# performance insights.</p>
+<p>Feel free to check out the <a href="https://github.com/ysprajapti/ysprajapti.github.io">GitHub Repository</a> and customize it for your own personal developer site!</p>
+
+                </div>
+
+                <!-- Previous / Next Navigation Cards -->
+                <div class="post-nav-container">
+                    <div class="nav-btn-wrapper"></div>
+                    <div class="nav-btn-wrapper">
+                        <a href="../../posts/dotnet-evolution-with-ai/" class="nav-card next-card">
+                            <span class="nav-label">Next Article <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                            <span class="nav-title">.NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development</span>
+                        </a>
+                    </div>
+                </div>
+
+                <section class="related-posts-section" id="related-posts-section">
+                    <h3 class="related-section-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Related Articles</h3>
+                    <div class="projects-grid" id="related-posts">
+                            <div class="project-card blog-card fade-in visible">
+                                <div class="blog-card-image-wrapper">
+                                    <img src="../../images/tech-blog.png" alt=".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development" class="blog-card-image">
+                                </div>
+                                <div class="blog-card-body">
+                                    <div class="blog-card-meta">
+                                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Jul 26, 2026</span>
+                                    </div>
+                                    <h4 class="blog-card-title">
+                                        <a href="../../posts/dotnet-evolution-with-ai/">.NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development</a>
+                                    </h4>
+                                </div>
+                            </div>
+                    </div>
+                </section>
+
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yash Prajapati. All rights reserved. | .NET Developer & Solution Architect</p>
+        </div>
+    </footer>
+
+    <!-- Vendored Markdown renderer (no unpinned CDN dependency) -->
+    <script src="../../js/vendor/marked.min.js"></script>
+    <!-- Prism.js Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+
+    <script src="../../script.js"></script>
+    <script src="../../posts/fallback.js"></script>
+    <script src="../../js/content.js"></script>
+    <script src="../../js/post.js"></script>
+    <script>
+        window.__POST__ = {"slug":"building-my-portfolio-with-github-pages","title":"Building My Portfolio with GitHub Pages","tags":[".NET","GitHub Pages","WebDev","Architecture","CSS3"],"related":[{"title":".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development","slug":"dotnet-evolution-with-ai","date":"2026-07-26","author":"Yash Prajapati","readingTime":"7 min read","featuredImage":"../../images/tech-blog.png","description":"Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.","tags":[".NET","AI","Semantic Kernel","C#","Azure AI","ML.NET"],"category":"AI & .NET Development","url":"../../posts/dotnet-evolution-with-ai/","wordCount":1192}]};
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+name: Publish post from issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  # Serialize every publish: two issues submitted at the same time would
+  # otherwise race on `git push` to main.
+  group: publish-post
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Either the form's label, or a body that matches the form template.
+    # A `published` label makes the job idempotent (labeling twice does nothing).
+    if: >-
+      !contains(github.event.issue.labels.*.name, 'published') &&
+      (contains(github.event.issue.labels.*.name, 'publish') ||
+       contains(github.event.issue.body, '### Content'))
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate post from issue
+        id: publish
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: npm run publish:issue
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Publish post: ${{ steps.publish.outputs.slug }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment on the issue
+        if: success()
+        uses: actions/github-script@v7
+        env:
+          POST_URL: ${{ steps.publish.outputs.url }}
+          POST_SLUG: ${{ steps.publish.outputs.slug }}
+        with:
+          script: |
+            const url = process.env.POST_URL;
+            const slug = process.env.POST_SLUG;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                `✅ Published **${slug}**`,
+                '',
+                `Article: ${url}`,
+                `Source: \`posts/${slug}.md\``,
+                '',
+                'GitHub Pages redeploys in about a minute. If the page looks stale, hard-refresh (Ctrl+F5).',
+                '',
+                `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              ].join('\n'),
+            });
+
+      - name: Label and close the issue
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ['published'],
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });
+
+      - name: Report failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                '❌ Publishing failed. Nothing was committed.',
+                '',
+                `See the log: ${runUrl}`,
+                '',
+                'Common causes:',
+                '- the slug already exists (choose another slug, or delete/rename the old post first);',
+                '- a required field is empty;',
+                '- `Content` is missing or empty.',
+                '',
+                'Fix the issue body, then remove and re-add the `publish` label to retry.',
+              ].join('\n'),
+            });

@@ -3,25 +3,31 @@ const menuBtn = document.querySelector('.menu-btn');
 const navLinks = document.querySelector('.nav-links');
 
 if (menuBtn && navLinks) {
-    menuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
+    const setMenuState = (open) => {
+        navLinks.classList.toggle('active', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+
         const icon = menuBtn.querySelector('i');
-        if (navLinks.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
+        if (icon) {
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-times', open);
         }
+    };
+
+    menuBtn.addEventListener('click', () => {
+        setMenuState(!navLinks.classList.contains('active'));
     });
 
-    // Close menu when clicking a link
+    // Close the menu when a link is chosen, or on Escape.
     document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            menuBtn.querySelector('i').classList.remove('fa-times');
-            menuBtn.querySelector('i').classList.add('fa-bars');
-        });
+        link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+            setMenuState(false);
+            menuBtn.focus();
+        }
     });
 }
 
@@ -48,7 +54,7 @@ document.querySelectorAll('.section-title').forEach(el => {
     observer.observe(el);
 });
 
-// Dynamic Typing Effect
+// Dynamic Typing Effect (home page only)
 const texts = [
     ".NET Developer",
     "Solution Architect",
@@ -95,48 +101,37 @@ function type() {
 
 document.addEventListener('DOMContentLoaded', type);
 
-// Theme Toggle (Default Light Yellow/White Theme, Toggle for Dark Mode)
+// Theme Toggle — the class lives on <html> so it can be applied before first
+// paint by the inline snippet in <head>, which removes the dark-mode flash.
 const themeBtn = document.getElementById('theme-toggle');
-const body = document.body;
+const root = document.documentElement;
 
 if (themeBtn) {
     const themeIcon = themeBtn.querySelector('i');
 
-    // Check saved preference or default to Light Mode
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        enableDarkMode();
-    } else {
-        enableLightMode();
-    }
+    const applyTheme = (dark) => {
+        root.classList.toggle('dark-mode', dark);
+        if (themeIcon) {
+            themeIcon.classList.toggle('fa-sun', dark);
+            themeIcon.classList.toggle('fa-moon', !dark);
+        }
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+        } catch (error) { /* storage disabled */ }
+    };
+
+    let savedTheme = 'light';
+    try {
+        savedTheme = localStorage.getItem('theme') || 'light';
+    } catch (error) { /* storage disabled */ }
+
+    applyTheme(savedTheme === 'dark');
 
     themeBtn.addEventListener('click', () => {
-        if (body.classList.contains('dark-mode')) {
-            enableLightMode();
-        } else {
-            enableDarkMode();
-        }
+        applyTheme(!root.classList.contains('dark-mode'));
     });
-
-    function enableDarkMode() {
-        body.classList.add('dark-mode');
-        body.classList.remove('light-mode');
-        if (themeIcon) {
-            themeIcon.classList.remove('fa-moon');
-            themeIcon.classList.add('fa-sun');
-        }
-        localStorage.setItem('theme', 'dark');
-    }
-
-    function enableLightMode() {
-        body.classList.remove('dark-mode');
-        body.classList.add('light-mode');
-        if (themeIcon) {
-            themeIcon.classList.remove('fa-sun');
-            themeIcon.classList.add('fa-moon');
-        }
-        localStorage.setItem('theme', 'light');
-    }
 }
 
 // Scroll Spy for Active Navigation Link
@@ -149,15 +144,19 @@ window.addEventListener('scroll', () => {
 
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-
         if (window.pageYOffset >= (sectionTop - offset)) {
-            current = section.getAttribute('id');
+            current = section.getAttribute('id') || '';
         }
     });
 
     navLi.forEach(a => {
+        const href = a.getAttribute('href') || '';
+        const isBlogLink = href.includes('blog.html');
         a.classList.remove('active');
-        if (current && a.getAttribute('href').includes(current)) {
+
+        if (isBlogLink && /blog\.html|posts\//.test(location.pathname + location.search)) {
+            a.classList.add('active');
+        } else if (current && href.includes(`#${current}`)) {
             a.classList.add('active');
         }
     });

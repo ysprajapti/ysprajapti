@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Yash Prajapati</title>
+    <meta name="robots" content="noindex">
+
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html#home" class="logo">Yash <span>Prajapati</span></a>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container" style="text-align: center; padding: 80px 24px;">
+            <h1 class="section-title">404</h1>
+            <p style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 28px;">
+                That page does not exist — the link may be outdated or mistyped.
+            </p>
+            <div class="cta-buttons" style="justify-content: center;">
+                <a href="index.html" class="btn primary-btn"><i class="fas fa-house" aria-hidden="true"></i> Back Home</a>
+                <a href="blog.html" class="btn secondary-btn"><i class="fas fa-newspaper" aria-hidden="true"></i> Read the Blog</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yash Prajapati. All rights reserved. | .NET Developer & Solution Architect</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

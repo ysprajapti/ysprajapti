@@ -2,27 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>Yash Prajapati - Technical Blog &amp; Insights</title>
-  <link>https://ysprajapti.github.io/blog.html</link>
+  <link>https://ysprajapti.github.io/ysprajapti/blog.html</link>
   <description>Technical articles, engineering insights, .NET Core architectures, SCADA integrations, multi-threading, and web development guides by Yash Prajapati.</description>
   <language>en-us</language>
-  <atom:link href="https://ysprajapti.github.io/rss.xml" rel="self" type="application/rss+xml" />
-  
+  <atom:link href="https://ysprajapti.github.io/ysprajapti/rss.xml" rel="self" type="application/rss+xml" />
+
   <item>
     <title>.NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development</title>
-    <link>https://ysprajapti.github.io/post.html?slug=dotnet-evolution-with-ai</link>
+    <link>https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/</link>
     <description>Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.</description>
     <author>yashprajapati758@gmail.com (Yash Prajapati)</author>
-    <guid>https://ysprajapti.github.io/post.html?slug=dotnet-evolution-with-ai</guid>
+    <guid isPermaLink="true">https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/</guid>
     <pubDate>Sun, 26 Jul 2026 00:00:00 GMT</pubDate>
+    <category>AI &amp; .NET Development</category>
   </item>
 
   <item>
     <title>Building My Portfolio with GitHub Pages</title>
-    <link>https://ysprajapti.github.io/post.html?slug=building-my-portfolio-with-github-pages</link>
+    <link>https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/</link>
     <description>A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.</description>
     <author>yashprajapati758@gmail.com (Yash Prajapati)</author>
-    <guid>https://ysprajapti.github.io/post.html?slug=building-my-portfolio-with-github-pages</guid>
+    <guid isPermaLink="true">https://ysprajapti.github.io/ysprajapti/posts/building-my-portfolio-with-github-pages/</guid>
     <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+    <category>Web Development</category>
   </item>
 
 </channel>

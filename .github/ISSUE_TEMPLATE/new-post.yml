@@ -1,0 +1,88 @@
+name: Publish a Blog Post
+description: Fill this in and the article goes live on the blog automatically.
+title: "Post title goes here"
+labels: ["publish"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **How this works**
+
+        1. Put the article title in the issue **title** above (replace "Post title goes here").
+        2. Fill in the fields below. `Content` accepts Markdown — use `##`/`###` for headings,
+           fenced blocks for code, and paste images directly into the box.
+        3. Press **Submit new issue**. A GitHub Action writes the post, rebuilds the
+           blog, and the article is live in about a minute. The issue is then closed automatically.
+
+        Slugs are permanent: the article URL is `posts/<slug>/`. Re-using a slug is rejected.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences. Used on the blog card, in search results and in social previews.
+      placeholder: How .NET, EF Core and MySQL fit together in a production ERP.
+    validations:
+      required: true
+
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: A single broad bucket, e.g. ".NET Architecture" or "Databases".
+      placeholder: .NET Architecture
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma separated. These drive the blog filters and "related articles".
+      placeholder: .NET, EF Core, MySQL, Clean Architecture
+    validations:
+      required: true
+
+  - type: input
+    id: slug
+    attributes:
+      label: Slug
+      description: Optional. Leave blank to generate it from the issue title. Lowercase letters, numbers and hyphens.
+      placeholder: ef-core-mysql-production-notes
+    validations:
+      required: false
+
+  - type: input
+    id: hero
+    attributes:
+      label: Hero image
+      description: Optional. A repository path (images/tech-blog.png), an https URL, or an image pasted into Content (use its URL). Defaults to images/tech-blog.png.
+    validations:
+      required: false
+
+  - type: input
+    id: reading
+    attributes:
+      label: Reading time
+      description: Optional. Calculated from the word count when left blank.
+      placeholder: 6 min read
+    validations:
+      required: false
+
+  # Keep Content LAST: the publisher treats everything after this heading as the article body.
+  - type: textarea
+    id: content
+    attributes:
+      label: Content
+      description: The article body in Markdown.
+      render: markdown
+      placeholder: |
+        ## Introduction
+
+        Write the article here.
+
+        ```csharp
+        public sealed class OrderService { }
+        ```
+    validations:
+      required: true

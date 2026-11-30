@@ -4,29 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the stored theme before first paint (prevents dark-mode flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
     <title>Yash Prajapati | .NET Developer & Solution Architect</title>
     <meta name="description"
         content="Portfolio of Yash Prajapati - Experienced .NET Developer & Solution Architect specializing in .NET 8/10, ASP.NET Core, SCADA, C# Multi-threading, Self-Hosted Console Applications, Framework to Core Migration, Code Security Audits, and Clean Architecture.">
     <meta name="keywords"
         content=".NET Developer, Solution Architect, ASP.NET Core, .NET 8 Core, SCADA, MySQL, IIS, Self-Hosted Console Application, C# Multi-threading, .NET Core Migration, Security Audit, Yash Prajapati Portfolio, Clean Architecture">
     <meta name="author" content="Yash Prajapati">
-    <link rel="canonical" href="https://ysprajapti.github.io/">
+    <link rel="canonical" href="https://ysprajapti.github.io/ysprajapti/">
+    <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="rss.xml">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ysprajapti.github.io/">
+    <meta property="og:url" content="https://ysprajapti.github.io/ysprajapti/">
     <meta property="og:title" content="Yash Prajapati | .NET Developer & Solution Architect">
     <meta property="og:description"
         content="Portfolio of Yash Prajapati - .NET Developer & Solution Architect specializing in ASP.NET Core, SCADA, C# Multi-threading, Self-Hosted Applications, Framework Migration, and Security Audits.">
-    <meta property="og:image" content="https://ysprajapti.github.io/img-2.png">
+    <meta property="og:image" content="https://ysprajapti.github.io/ysprajapti/img-2.png">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ysprajapti.github.io/">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/ysprajapti/">
     <meta property="twitter:title" content="Yash Prajapati | .NET Developer & Solution Architect">
     <meta property="twitter:description"
         content="Senior .NET Developer & Solution Architect specializing in ASP.NET Core, Multi-threading, SCADA, Self-Hosted Apps, and Security Audits.">
-    <meta property="twitter:image" content="https://ysprajapti.github.io/img-2.png">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/ysprajapti/img-2.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,8 +58,8 @@
       "@type": "Person",
       "name": "Yash Prajapati",
       "jobTitle": ".NET Developer & Solution Architect",
-      "url": "https://ysprajapti.github.io/",
-      "image": "https://ysprajapti.github.io/img-2.png",
+      "url": "https://ysprajapti.github.io/ysprajapti/",
+      "image": "https://ysprajapti.github.io/ysprajapti/img-2.png",
       "sameAs": [
         "https://linkedin.com/in/ysprajapati",
         "https://medium.com/@ysprajapatit"
@@ -80,7 +93,7 @@
     <nav class="navbar">
         <div class="container nav-content">
             <a href="#home" class="logo">Yash <span>Prajapati</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -90,11 +103,12 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme mode">
-                <i class="fas fa-sun"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
             </button>
-            <div class="menu-btn" aria-label="Toggle navigation menu">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
@@ -106,7 +120,7 @@
         <div class="container hero-content">
             <div class="hero-text">
                 <div class="hero-badge fade-in">
-                    <i class="fas fa-sparkles"></i> .NET Developer & Solution Architect
+                    <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> .NET Developer &amp; Solution Architect
                 </div>
                 <p class="subtitle">Hello, I'm</p>
                 <h1>Yash Prajapati</h1>
@@ -269,7 +283,7 @@
                     <div class="experience-header">
                         <div class="role-info">
                             <h3>Software Engineer</h3>
-                            <span class="company-badge"><i class="fas fa-building"></i> HKRP INNOVATION PVT LTD – Ahmedabad, Gujarat</span>
+                            <span class="company-badge"><i class="fas fa-building"></i> HKRP INNOVATION PVT LTD â€“ Ahmedabad, Gujarat</span>
                         </div>
                         <span class="date-badge"><i class="far fa-calendar-alt"></i> Sep 2025 - Present</span>
                     </div>
@@ -309,7 +323,7 @@
                     <div class="experience-header">
                         <div class="role-info">
                             <h3>.NET Developer / Senior Software Engineer</h3>
-                            <span class="company-badge"><i class="fas fa-building"></i> AllupnextITSolution – Ahmedabad, Gujarat</span>
+                            <span class="company-badge"><i class="fas fa-building"></i> AllupnextITSolution â€“ Ahmedabad, Gujarat</span>
                         </div>
                         <span class="date-badge"><i class="far fa-calendar-alt"></i> Jul 2023 - Aug 2025</span>
                     </div>
@@ -346,7 +360,7 @@
                     <div class="experience-header">
                         <div class="role-info">
                             <h3>Jr Software Engineer</h3>
-                            <span class="company-badge"><i class="fas fa-building"></i> Advantmed India LLP – Ahmedabad, Gujarat</span>
+                            <span class="company-badge"><i class="fas fa-building"></i> Advantmed India LLP â€“ Ahmedabad, Gujarat</span>
                         </div>
                         <span class="date-badge"><i class="far fa-calendar-alt"></i> 08/2021 - 08/2022</span>
                     </div>
@@ -377,7 +391,7 @@
                     <div class="experience-header">
                         <div class="role-info">
                             <h3>Jr Web Developer</h3>
-                            <span class="company-badge"><i class="fas fa-building"></i> Start Up Company – Ahmedabad, Gujarat</span>
+                            <span class="company-badge"><i class="fas fa-building"></i> Start Up Company â€“ Ahmedabad, Gujarat</span>
                         </div>
                         <span class="date-badge"><i class="far fa-calendar-alt"></i> 03/2020 - 08/2021</span>
                     </div>
@@ -407,6 +421,28 @@
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
+
+                <div class="project-card fade-in">
+                    <div class="card-header">
+                        <h3>SmartCalc — All-in-One Calculator Platform</h3>
+                        <span class="date">AI-Built · Live</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Vanilla JavaScript</span>
+                        <span>Client-Side Computation</span>
+                        <span>GitHub Pages</span>
+                        <span>AI-Assisted Development</span>
+                    </div>
+                    <p>Designed and delivered end-to-end through an AI-first development workflow. The platform ships 50+ financial, health, tax, education, construction and engineering calculators across 10 categories — every formula executes locally in the browser, so no input ever leaves the device. Includes per-calculator SEO landing pages, responsive layouts, instant results and automated formula test coverage, deployed as a fully static site on GitHub Pages.</p>
+                    <div class="project-card-footer">
+                        <a href="https://allinonecalculators.github.io/" class="project-link" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Live Project
+                        </a>
+                    </div>
+                </div>
 
                 <div class="project-card fade-in">
                     <div class="card-header">
@@ -526,7 +562,7 @@
                 <!-- FormSubmit.co Integration -->
                 <form action="https://formsubmit.co/yashprajapati758@gmail.com" method="POST" class="contact-form">
                     <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://ysprajapti.github.io/">
+                    <input type="hidden" name="_next" value="https://ysprajapti.github.io/ysprajapti/">
 
                     <div class="form-group">
                         <label for="form-name">Name</label>

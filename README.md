@@ -2,14 +2,57 @@
 
 Welcome to the personal portfolio website of **Yash Prajapati**, a Senior .NET Developer & Solution Architect with 5+ years of experience specializing in .NET 8/10, ASP.NET Core, C# Multi-threading, SCADA systems, Self-Hosted Console Applications, Framework to Core Migrations, Code Security Audits, and Clean Architecture.
 
-Live Website: [https://ysprajapti.github.io/](https://ysprajapti.github.io/)
+Live Website: [https://ysprajapti.github.io/ysprajapti/](https://ysprajapti.github.io/ysprajapti/)
+
+Publishing an article: open an issue with the **“Publish a Blog Post”** template — see
+[PUBLISHING.md](PUBLISHING.md).
+
+---
+
+## Architecture
+
+```
+GitHub Issue (form)
+        │
+        ▼
+.github/workflows/publish-post.yml ──► tools/publish-from-issue.mjs
+        │                                      │
+        │                                      ├─► posts/<slug>.md        (source of truth)
+        │                                      └─► npm run build
+        │                                                │
+        │                        ┌───────────────────────┴───────────────────────┐
+        │                        ▼                                               ▼
+        │              posts/posts.json, posts/fallback.js          posts/<slug>/index.html
+        │              sitemap.xml, rss.xml, robots.txt             (pre-rendered article)
+        ▼
+GitHub Pages (static, zero cost)
+```
+
+| Layer | Files |
+|---|---|
+| Page shells | `index.html`, `blog.html`, `post.html`, `404.html` |
+| Shared runtime | `script.js` (nav, theme, scroll-spy), `js/content.js` (manifest, URLs, escaping) |
+| Controllers | `js/blog.js` (search/filter/pagination), `js/post.js` (TOC, share, related) |
+| Content source | `posts/*.md` — YAML frontmatter + Markdown |
+| Build tooling | `tools/build.mjs`, `tools/validate.mjs`, `tools/publish-from-issue.mjs`, `tools/stamp-site-urls.mjs` |
+| Generated | `posts/posts.json`, `posts/fallback.js`, `posts/<slug>/index.html`, `sitemap.xml`, `rss.xml`, `robots.txt` |
+
+Nothing hardcodes the site URL: `site.config.json` is the single source, and
+`tools/stamp-site-urls.mjs` rewrites every absolute URL when the hosting changes.
+
+```powershell
+npm install
+npm run build      # regenerate manifest, feeds and article pages
+npm run validate   # content, links and template contract checks
+```
 
 ---
 
 ## Technical Stack & Features
 - **Frontend**: HTML5, Vanilla CSS3 (Custom Design System with Glassmorphism and Micro-animations), JavaScript (ES6+).
+- **Blog**: Markdown articles published from GitHub Issues, pre-rendered to static HTML with per-article Open Graph/JSON-LD metadata.
 - **Theme Support**: Default Light Mode (Yellow & White) with toggleable Dark Mode (Slate Indigo & Yellow Glow).
-- **SEO & Performance**: JSON-LD Person Schema Markup, Open Graph meta tags, Twitter Cards, Semantic HTML5, fully responsive across mobile, tablet, and desktop devices.
+- **SEO & Performance**: JSON-LD Person/Article Schema Markup, Open Graph meta tags, Twitter Cards, Semantic HTML5, sitemap and RSS generation, fully responsive across mobile, tablet, and desktop devices.
 
 ---
 

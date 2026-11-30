@@ -1,293 +1,394 @@
 // Single Article Viewer Controller
 document.addEventListener('DOMContentLoaded', async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug') || 'dotnet-evolution-with-ai';
-
-    const postHeroImage = document.getElementById('post-hero-image');
-    const postTitle = document.getElementById('post-title');
-    const postAuthor = document.getElementById('post-author');
-    const postDate = document.getElementById('post-date');
-    const postReadingTime = document.getElementById('post-reading-time');
-    const postTags = document.getElementById('post-tags');
     const postBody = document.getElementById('post-body');
     const tocList = document.getElementById('toc-list');
+    const tocContainer = document.getElementById('toc-container');
     const prevPostBtn = document.getElementById('prev-post-btn');
     const nextPostBtn = document.getElementById('next-post-btn');
     const relatedPostsContainer = document.getElementById('related-posts');
+    const relatedSection = document.getElementById('related-posts-section');
 
-    const fallbackPosts = [
-        {
-            "title": ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development",
-            "slug": "dotnet-evolution-with-ai",
-            "date": "2026-07-26",
-            "author": "Yash Prajapati",
-            "readingTime": "7 min read",
-            "featuredImage": "images/tech-blog.png",
-            "description": "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.",
-            "tags": [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"],
-            "category": "AI & .NET Development"
-        },
-        {
-            "title": "Building My Portfolio with GitHub Pages",
-            "slug": "building-my-portfolio-with-github-pages",
-            "date": "2026-07-25",
-            "author": "Yash Prajapati",
-            "readingTime": "6 min read",
-            "featuredImage": "images/tech-blog.png",
-            "description": "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.",
-            "tags": [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"],
-            "category": "Web Development"
-        }
-    ];
-
-    let allPosts = [];
-
-    // Parse Frontmatter & Markdown Content
-    function parseFrontmatter(text) {
-        const frontmatterRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/;
-        const match = text.match(frontmatterRegex);
-
-        if (!match) {
-            return { metadata: {}, content: text };
-        }
-
-        const metadataLines = match[1].split('\n');
-        const metadata = {};
-
-        metadataLines.forEach(line => {
-            const colonIndex = line.indexOf(':');
-            if (colonIndex !== -1) {
-                const key = line.slice(0, colonIndex).trim();
-                let val = line.slice(colonIndex + 1).trim();
-
-                if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-                    val = val.slice(1, -1);
-                }
-
-                if (val.startsWith('[') && val.endsWith(']')) {
-                    try {
-                        val = JSON.parse(val);
-                    } catch (e) {
-                        val = val.slice(1, -1).split(',').map(s => s.trim());
-                    }
-                }
-
-                metadata[key] = val;
-            }
-        });
-
-        return { metadata, content: match[2] };
+    if (!window.Content) {
+        console.error('js/content.js must be loaded before js/post.js');
+        return;
     }
 
+    const {
+        fetchManifest, sortPosts, postUrl, url, formatDate,
+        escapeHtml, slugify, sanitize, param
+    } = window.Content;
+
+    /**
+     * Pre-rendered pages (posts/<slug>/index.html) already contain the article,
+     * SEO tags, related posts and navigation. They only need the interactive
+     * extras, so no Markdown is fetched.
+     */
+    const preRendered = document.body.dataset.prerendered === 'true' && window.__POST__;
+
+    if (preRendered) {
+        enhance();
+        return;
+    }
+
+    const slug = param('slug') || '';
+
     try {
-        // Fetch posts index for prev/next/related links
-        try {
-            const indexResponse = await fetch('posts/posts.json');
-            if (indexResponse.ok) {
-                allPosts = await indexResponse.json();
-            } else {
-                allPosts = fallbackPosts;
-            }
-        } catch (e) {
-            allPosts = fallbackPosts;
+        const allPosts = sortPosts(await fetchManifest());
+
+        if (!allPosts.length) {
+            throw new Error('No posts are available yet.');
         }
 
-        // Fetch Markdown content
-        let markdownText = "";
-        try {
-            const markdownResponse = await fetch(`posts/${slug}.md`);
-            if (markdownResponse.ok) {
-                markdownText = await markdownResponse.text();
-            } else {
-                throw new Error('Post file not found');
-            }
-        } catch (e) {
-            console.warn(`Could not fetch posts/${slug}.md via fetch(). Trying fallback content...`, e);
-            // Local fallback text for demo/local file:// view
-            markdownText = getFallbackMarkdown(slug);
-        }
+        const entry = allPosts.find(post => post.slug === slug) || allPosts[0];
+        const base = { ...entry };
 
-        const { metadata, content } = parseFrontmatter(markdownText);
-        const manifestPost = allPosts.find(p => p.slug === slug) || {};
-        const articleData = { ...manifestPost, ...metadata };
+        const markdown = await fetch(url(`posts/${entry.slug}.md`), { cache: 'no-store' })
+            .then(response => {
+                if (!response.ok) throw new Error(`posts/${entry.slug}.md -> HTTP ${response.status}`);
+                return response.text();
+            });
 
-        // Populate Header Metadata
-        if (postTitle) postTitle.textContent = articleData.title || 'Untitled Article';
-        if (postAuthor) postAuthor.textContent = articleData.author || 'Yash Prajapati';
-        if (postDate) postDate.textContent = articleData.date || '';
-        if (postReadingTime) postReadingTime.textContent = articleData.readingTime || '5 min read';
-        if (postHeroImage) {
-            postHeroImage.src = articleData.featuredImage || 'images/tech-blog.png';
-            postHeroImage.alt = articleData.title || 'Article Header Image';
-        }
+        const { metadata, content } = parseFrontmatter(markdown);
+        const article = { ...base, ...metadata, slug: entry.slug };
 
-        // Populate Tags
-        if (postTags && Array.isArray(articleData.tags)) {
-            postTags.innerHTML = articleData.tags.map(tag => `
-                <a href="blog.html?tag=${encodeURIComponent(tag)}" class="post-tag-badge">${tag}</a>
-            `).join('');
-        }
-
-        // Update Page SEO Title
-        document.title = `${articleData.title || 'Article'} | Yash Prajapati`;
-
-        // Render Markdown HTML
-        if (typeof marked !== 'undefined') {
-            marked.setOptions({ gfm: true, breaks: true });
-            postBody.innerHTML = marked.parse(content);
-        } else {
-            postBody.innerHTML = `<pre>${content}</pre>`;
-        }
-
-        // Highlight Syntax
-        if (typeof Prism !== 'undefined') {
-            Prism.highlightAll();
-        }
-
-        // Build Table of Contents
-        buildTOC();
-
-        // Build Prev/Next Navigation
-        buildPrevNext(slug);
-
-        // Build Related Posts
-        buildRelated(articleData);
-
-        // Setup Share Buttons
-        setupShareButtons(articleData);
-
+        hydrateHeader(article);
+        renderBody(content, article);
+        buildToc();
+        setupShareButtons(article);
+        buildPrevNext(allPosts, entry.slug);
+        buildRelated(allPosts, article);
+        updateHeadTags(article, allPosts);
+        highlight();
+        enhance();
     } catch (error) {
         console.error('Error rendering blog post:', error);
         if (postBody) {
             postBody.innerHTML = `
                 <div class="error-message">
-                    <i class="fas fa-exclamation-circle"></i>
+                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
                     <h3>Article Not Found</h3>
-                    <p>The requested blog article "${slug}" could not be loaded.</p>
-                    <a href="blog.html" class="btn primary-btn margin-top-sm">Return to Blog Listing</a>
+                    <p>The requested article could not be loaded.</p>
+                    <p class="error-detail">${escapeHtml(error.message)}</p>
+                    <a href="${url('blog.html')}" class="btn primary-btn margin-top-sm">Return to Blog Listing</a>
                 </div>
             `;
         }
+        if (tocContainer) tocContainer.style.display = 'none';
+        if (relatedSection) relatedSection.style.display = 'none';
     }
 
-    // Dynamic TOC Generator
-    function buildTOC() {
+    /* ------------------------------------------------------------------ setup */
+
+    function hydrateHeader(article) {
+        const setText = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        };
+
+        setText('post-title', article.title || 'Untitled Article');
+        setText('post-author', article.author || 'Yash Prajapati');
+        setText('post-date', formatDate(article.date));
+        setText('post-reading-time', article.readingTime || '5 min read');
+
+        const hero = document.getElementById('post-hero-image');
+        if (hero) {
+            hero.src = article.featuredImage || url('images/tech-blog.png');
+            hero.alt = article.title || 'Article Header Image';
+        }
+
+        const tags = document.getElementById('post-tags');
+        if (tags) {
+            tags.innerHTML = (article.tags || []).map(tag => `
+                <a href="${url('blog.html')}?tag=${encodeURIComponent(tag)}" class="post-tag-badge">${escapeHtml(tag)}</a>
+            `).join('');
+        }
+    }
+
+    function renderBody(markdown, article) {
+        if (!postBody) return;
+
+        if (typeof marked === 'undefined') {
+            postBody.innerHTML = `<pre>${escapeHtml(markdown)}</pre>`;
+            return;
+        }
+
+        const html = marked.parse(markdown, { gfm: true, breaks: true });
+        postBody.innerHTML = sanitize(html);
+        postBody.dataset.slug = article.slug;
+    }
+
+    /* -------------------------------------------------------------- frontmatter */
+
+    function parseFrontmatter(text) {
+        const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+        if (!match) return { metadata: {}, content: text };
+
+        const metadata = {};
+        match[1].split(/\r?\n/).forEach(line => {
+            const colon = line.indexOf(':');
+            if (colon === -1) return;
+
+            const key = line.slice(0, colon).trim();
+            let value = line.slice(colon + 1).trim();
+            if (!key) return;
+
+            if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+                value = value.slice(1, -1);
+            }
+
+            if (value.startsWith('[') && value.endsWith(']')) {
+                value = value.slice(1, -1).split(',').map(item => item.trim().replace(/^["']|["']$/g, ''));
+            }
+
+            metadata[key] = value;
+        });
+
+        return { metadata, content: match[2].trim() };
+    }
+
+    /* --------------------------------------------------------------------- toc */
+
+    function buildToc() {
         if (!tocList || !postBody) return;
 
         const headings = postBody.querySelectorAll('h1, h2, h3');
         if (headings.length === 0) {
-            const tocContainer = document.getElementById('toc-container');
             if (tocContainer) tocContainer.style.display = 'none';
             return;
         }
 
+        const used = new Map();
         tocList.innerHTML = '';
+
         headings.forEach((heading, index) => {
-            const id = heading.id || `heading-${index}`;
+            let id = heading.id || slugify(heading.textContent) || `heading-${index}`;
+            const seen = used.get(id) || 0;
+            used.set(id, seen + 1);
+            if (!heading.id && seen > 0) id = `${id}-${seen + 1}`;
             heading.id = id;
 
             const li = document.createElement('li');
             li.className = `toc-item toc-${heading.tagName.toLowerCase()}`;
-            li.innerHTML = `<a href="#${id}">${heading.textContent}</a>`;
+            li.innerHTML = `<a href="#${id}">${escapeHtml(heading.textContent)}</a>`;
             tocList.appendChild(li);
         });
 
+        bindTocLinks();
+    }
+
+    function bindTocLinks() {
+        if (!tocList) return;
+
         tocList.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href').slice(1);
-                const targetElement = document.getElementById(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 95,
-                        behavior: 'smooth'
-                    });
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const target = document.getElementById(link.getAttribute('href').slice(1));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 95, behavior: 'smooth' });
+                    history.replaceState(null, '', link.getAttribute('href'));
                 }
             });
         });
     }
 
-    function buildPrevNext(currentSlug) {
-        if (!allPosts || allPosts.length === 0) return;
+    /* ------------------------------------------------------------------- nav */
 
-        const currentIndex = allPosts.findIndex(p => p.slug === currentSlug);
-        if (currentIndex === -1) return;
+    function buildPrevNext(allPosts, currentSlug) {
+        const index = allPosts.findIndex(post => post.slug === currentSlug);
+        if (index === -1) return;
 
-        const prevPost = allPosts[currentIndex + 1];
-        const nextPost = allPosts[currentIndex - 1];
+        const older = allPosts[index + 1];
+        const newer = allPosts[index - 1];
 
-        if (prevPostBtn && prevPost) {
-            prevPostBtn.innerHTML = `
-                <a href="post.html?slug=${prevPost.slug}" class="nav-card prev-card">
-                    <span class="nav-label"><i class="fas fa-arrow-left"></i> Previous Article</span>
-                    <span class="nav-title">${prevPost.title}</span>
-                </a>
-            `;
+        if (prevPostBtn) {
+            prevPostBtn.innerHTML = older ? `
+                <a href="${postUrl(older.slug)}" class="nav-card prev-card">
+                    <span class="nav-label"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous Article</span>
+                    <span class="nav-title">${escapeHtml(older.title)}</span>
+                </a>` : '';
         }
 
-        if (nextPostBtn && nextPost) {
-            nextPostBtn.innerHTML = `
-                <a href="post.html?slug=${nextPost.slug}" class="nav-card next-card">
-                    <span class="nav-label">Next Article <i class="fas fa-arrow-right"></i></span>
-                    <span class="nav-title">${nextPost.title}</span>
-                </a>
-            `;
+        if (nextPostBtn) {
+            nextPostBtn.innerHTML = newer ? `
+                <a href="${postUrl(newer.slug)}" class="nav-card next-card">
+                    <span class="nav-label">Next Article <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="nav-title">${escapeHtml(newer.title)}</span>
+                </a>` : '';
         }
     }
 
-    function buildRelated(currentPost) {
-        if (!relatedPostsContainer || !allPosts || allPosts.length === 0) return;
+    function buildRelated(allPosts, article) {
+        if (!relatedPostsContainer) return;
 
-        const related = allPosts.filter(p => {
-            if (p.slug === currentPost.slug) return false;
-            const hasCommonTag = Array.isArray(p.tags) && Array.isArray(currentPost.tags) &&
-                p.tags.some(t => currentPost.tags.includes(t));
-            return hasCommonTag || p.category === currentPost.category;
-        }).slice(0, 3);
+        const related = allPosts
+            .filter(post => post.slug !== article.slug)
+            .map(post => {
+                const shared = (post.tags || []).filter(tag => (article.tags || []).includes(tag)).length;
+                return { post, score: shared * 2 + (post.category && post.category === article.category ? 1 : 0) };
+            })
+            .filter(item => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 3)
+            .map(item => item.post);
 
-        if (related.length === 0) {
-            const section = document.getElementById('related-posts-section');
-            if (section) section.style.display = 'none';
+        if (!related.length) {
+            if (relatedSection) relatedSection.style.display = 'none';
             return;
         }
 
         relatedPostsContainer.innerHTML = related.map(post => `
             <div class="project-card blog-card fade-in visible">
                 <div class="blog-card-image-wrapper">
-                    <img src="${post.featuredImage || 'images/tech-blog.png'}" alt="${post.title}" class="blog-card-image">
+                    <img src="${escapeHtml(post.featuredImage)}" alt="${escapeHtml(post.title)}" class="blog-card-image" loading="lazy">
                 </div>
                 <div class="blog-card-body">
                     <div class="blog-card-meta">
-                        <span><i class="far fa-calendar-alt"></i> ${post.date}</span>
+                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i> ${escapeHtml(formatDate(post.date))}</span>
                     </div>
                     <h4 class="blog-card-title">
-                        <a href="post.html?slug=${post.slug}">${post.title}</a>
+                        <a href="${postUrl(post.slug)}">${escapeHtml(post.title)}</a>
                     </h4>
                 </div>
             </div>
         `).join('');
     }
 
-    function setupShareButtons(post) {
+    /* ------------------------------------------------------------------- seo */
+
+    function updateHeadTags(article, allPosts) {
+        const canonical = postUrl(article.slug);
+        const image = /^https?:\/\//i.test(article.featuredImage || '')
+            ? article.featuredImage
+            : url(article.featuredImage || 'images/tech-blog.png');
+        const fullTitle = `${article.title} | Yash Prajapati`;
+
+        document.title = fullTitle;
+
+        const setMeta = (selector, value) => {
+            const el = document.querySelector(selector);
+            if (el) el.setAttribute('content', value);
+        };
+
+        setMeta('meta[name="description"]', article.description || '');
+        setMeta('meta[property="og:type"]', 'article');
+        setMeta('meta[property="og:title"]', article.title || '');
+        setMeta('meta[property="og:description"]', article.description || '');
+        setMeta('meta[property="og:image"]', image);
+        setMeta('meta[property="og:url"]', canonical);
+        setMeta('meta[property="twitter:title"]', article.title || '');
+        setMeta('meta[property="twitter:description"]', article.description || '');
+        setMeta('meta[property="twitter:image"]', image);
+
+        const canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (canonicalLink) canonicalLink.setAttribute('href', canonical);
+
+        const schema = document.getElementById('article-schema');
+        if (schema) {
+            schema.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BlogPosting',
+                headline: article.title,
+                description: article.description,
+                image,
+                datePublished: article.date,
+                dateModified: article.date,
+                author: { '@type': 'Person', name: article.author || 'Yash Prajapati' },
+                mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+                keywords: (article.tags || []).join(', '),
+                articleSection: article.category
+            });
+        } else {
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.id = 'article-schema';
+            script.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BlogPosting',
+                headline: article.title,
+                description: article.description,
+                image,
+                datePublished: article.date,
+                author: { '@type': 'Person', name: article.author || 'Yash Prajapati' },
+                mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+            });
+            document.head.appendChild(script);
+        }
+    }
+
+    /* ---------------------------------------------------------------- share */
+
+    function setupShareButtons(article) {
         const pageUrl = encodeURIComponent(window.location.href);
-        const titleText = encodeURIComponent(post.title || document.title);
+        const titleText = encodeURIComponent(article.title || document.title);
 
-        const shareLinkedIn = document.getElementById('share-linkedin');
-        const shareTwitter = document.getElementById('share-twitter');
-        const shareCopy = document.getElementById('share-copy');
+        const linkedin = document.getElementById('share-linkedin');
+        const twitter = document.getElementById('share-twitter');
+        const copy = document.getElementById('share-copy');
 
-        if (shareLinkedIn) shareLinkedIn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
-        if (shareTwitter) shareTwitter.href = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${titleText}`;
-        if (shareCopy) {
-            shareCopy.addEventListener('click', (e) => {
-                e.preventDefault();
-                navigator.clipboard.writeText(window.location.href).then(() => {
+        if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+        if (twitter) twitter.href = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${titleText}`;
+
+        if (copy) {
+            copy.addEventListener('click', async (event) => {
+                event.preventDefault();
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
                     showToast('Article URL copied to clipboard!');
-                }).catch(() => {
-                    showToast('Link copied to clipboard!');
-                });
+                } catch (error) {
+                    showToast('Copy failed — use the address bar.');
+                }
             });
         }
+    }
+
+    /* -------------------------------------------------------------- extras */
+
+    function highlight() {
+        if (typeof Prism !== 'undefined') Prism.highlightAll();
+    }
+
+    /** Shared by both the dynamic and the pre-rendered path. */
+    function enhance() {
+        const article = window.__POST__ || null;
+
+        buildTocFromExisting();
+        highlight();
+
+        if (article) {
+            setupShareButtons(article);
+        }
+
+        if (article && Array.isArray(article.related) && article.related.length && relatedPostsContainer) {
+            relatedPostsContainer.innerHTML = article.related.map(post => `
+                <div class="project-card blog-card fade-in visible">
+                    <div class="blog-card-image-wrapper">
+                        <img src="${escapeHtml(post.featuredImage)}" alt="${escapeHtml(post.title)}" class="blog-card-image" loading="lazy">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <span><i class="far fa-calendar-alt" aria-hidden="true"></i> ${escapeHtml(formatDate(post.date))}</span>
+                        </div>
+                        <h4 class="blog-card-title">
+                            <a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a>
+                        </h4>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    /**
+     * On pre-rendered pages the TOC is already in the HTML; only the smooth
+     * scroll behaviour needs wiring.
+     */
+    function buildTocFromExisting() {
+        if (!tocList) return;
+
+        if (!tocList.children.length && postBody) {
+            buildToc();
+            return;
+        }
+        bindTocLinks();
     }
 
     function showToast(message) {
@@ -296,71 +397,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             toast = document.createElement('div');
             toast.id = 'toast-notification';
             toast.className = 'toast-notification';
+            toast.setAttribute('role', 'status');
             document.body.appendChild(toast);
         }
         toast.textContent = message;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 3000);
-    }
-
-    function getFallbackMarkdown(postSlug) {
-        if (postSlug === 'dotnet-evolution-with-ai') {
-            return `---
-title: ".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development"
-slug: "dotnet-evolution-with-ai"
-date: "2026-07-26"
-author: "Yash Prajapati"
-readingTime: "7 min read"
-featuredImage: "images/tech-blog.png"
-description: "Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications."
-tags: [".NET", "AI", "Semantic Kernel", "C#", "Azure AI", "ML.NET"]
-category: "AI & .NET Development"
----
-
-Artificial Intelligence (AI) is reshaping the software development landscape, and the .NET ecosystem is evolving alongside it. Once known primarily as a powerful framework for building enterprise applications, APIs, desktop software, and cloud services, .NET has become an excellent platform for integrating intelligent features into modern applications. From AI-powered chatbots and recommendation systems to code generation and predictive analytics, developers can now build smarter applications faster than ever before.
-
-## The Evolution of .NET
-
-Since its introduction in 2002, Microsoft's .NET framework has continuously evolved. What started as a Windows-focused framework has transformed into a modern, open-source, cross-platform development platform.
-
-* Introduction of .NET Core for cross-platform development.
-* Open-source development with community contributions.
-* Unified .NET platform (.NET 5, .NET 6, .NET 7, .NET 8, and newer releases).
-* High-performance runtime improvements.
-* Seamless integration with Azure services.
-
-## AI Technologies in .NET
-
-### 1. Microsoft.Extensions.AI
-Microsoft introduced \`Microsoft.Extensions.AI\` to simplify working with AI models in .NET applications.
-
-### 2. Semantic Kernel
-Semantic Kernel is Microsoft's SDK for building AI-powered applications, combining large language models (LLMs) with C# business logic.
-
-### 3. ML.NET
-ML.NET enables developers to build, train, and deploy machine learning models using C#.
-
-## Conclusion
-
-The evolution of .NET with AI marks a significant step forward for software development. AI is no longer an optional enhancement—it is becoming a core capability in modern enterprise applications.`;
-        }
-
-        return `---
-title: "Building My Portfolio with GitHub Pages"
-slug: "building-my-portfolio-with-github-pages"
-date: "2026-07-25"
-author: "Yash Prajapati"
-readingTime: "6 min read"
-featuredImage: "images/tech-blog.png"
-description: "A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS."
-tags: [".NET", "GitHub Pages", "WebDev", "Architecture", "CSS3"]
-category: "Web Development"
----
-
-# Introduction
-
-As a **Senior .NET Developer & Solution Architect**, having a clean, lightning-fast personal portfolio is essential to showcase technical expertise, architecture patterns, and open-source contributions.
-
-In this article, I'll walk you through how I built my portfolio website hosted on **GitHub Pages**, incorporating a custom CSS design system, responsive layouts, client-side Markdown article rendering, and rich SEO metadata.`;
     }
 });

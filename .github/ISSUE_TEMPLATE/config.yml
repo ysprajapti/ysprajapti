@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Publishing guide
+    url: https://github.com/ysprajapti/ysprajapti/blob/main/PUBLISHING.md
+    about: How the Issue-to-Post pipeline works, and how to fix a failed publish.

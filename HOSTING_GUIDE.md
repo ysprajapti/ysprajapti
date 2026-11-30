@@ -1,5 +1,8 @@
 # How to Host Your Portfolio on GitHub Pages
 
+> For the current setup (organization + `<org>.github.io` + Issue-to-Post publishing),
+> follow [PUBLISHING.md](PUBLISHING.md). This file keeps the original generic steps.
+
 Follow these steps to host your professional portfolio on GitHub for free.
 
 ## Prerequisites
@@ -9,7 +12,7 @@ Follow these steps to host your professional portfolio on GitHub for free.
 ## Step 1: Initialize Git locally
 Open your terminal (PowerShell or Command Prompt) and navigate to your project folder:
 ```powershell
-cd C:\Users\DELL\.gemini\antigravity\scratch\yash-portfolio
+cd C:\Yash\OpenCode\yash-portfolio
 ```
 
 Initialize a new Git repository:

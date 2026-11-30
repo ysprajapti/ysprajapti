@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the stored theme before first paint (prevents dark-mode flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
+    <title>.NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development | Yash Prajapati</title>
+    <meta name="description" content="Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.">
+    <meta name="author" content="Yash Prajapati">
+    <meta name="keywords" content=".NET, AI, Semantic Kernel, C#, Azure AI, ML.NET">
+    <link rel="canonical" href="https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/">
+    <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="https://ysprajapti.github.io/ysprajapti/rss.xml">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/">
+    <meta property="og:title" content=".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development">
+    <meta property="og:description" content="Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.">
+    <meta property="og:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
+    <meta property="article:published_time" content="2026-07-26">
+    <meta property="article:section" content="AI &amp; .NET Development">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/">
+    <meta property="twitter:title" content=".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development">
+    <meta property="twitter:description" content="Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development","description":"Explore how AI is transforming the .NET ecosystem with Semantic Kernel, Microsoft.Extensions.AI, ML.NET, Azure AI Services, and real-world C# enterprise applications.","image":"https://ysprajapti.github.io/ysprajapti/images/tech-blog.png","datePublished":"2026-07-26","dateModified":"2026-07-26","author":{"@type":"Person","name":"Yash Prajapati"},"publisher":{"@type":"Person","name":"Yash Prajapati"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ysprajapti.github.io/ysprajapti/posts/dotnet-evolution-with-ai/"},"keywords":".NET, AI, Semantic Kernel, C#, Azure AI, ML.NET","articleSection":"AI & .NET Development"}</script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Prism.js Syntax Highlighting CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<body data-prerendered="true">
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="../../index.html#home" class="logo">Yash <span>Prajapati</span></a>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#experience">Experience</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../blog.html" class="active">Blog</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Post Article Header -->
+    <header class="post-header section">
+        <div class="ai-bg-grid"></div>
+        <div class="glow-orb orb-1"></div>
+
+        <div class="container post-header-content">
+            <a href="../../blog.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to All Articles</a>
+
+            <div class="post-meta-badges" id="post-tags">
+                <a href="../../blog.html?tag=.NET" class="post-tag-badge">.NET</a>
+                <a href="../../blog.html?tag=AI" class="post-tag-badge">AI</a>
+                <a href="../../blog.html?tag=Semantic%20Kernel" class="post-tag-badge">Semantic Kernel</a>
+                <a href="../../blog.html?tag=C%23" class="post-tag-badge">C#</a>
+                <a href="../../blog.html?tag=Azure%20AI" class="post-tag-badge">Azure AI</a>
+                <a href="../../blog.html?tag=ML.NET" class="post-tag-badge">ML.NET</a>
+            </div>
+
+            <h1 id="post-title" class="post-header-title">.NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development</h1>
+
+            <div class="post-author-bar">
+                <div class="author-avatar">
+                    <img src="../../img-2.png" alt="Yash Prajapati Avatar" class="author-img">
+                </div>
+                <div class="author-info">
+                    <span id="post-author" class="author-name">Yash Prajapati</span>
+                    <div class="post-date-row">
+                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i>
+                            <span id="post-date">Jul 26, 2026</span></span>
+                        <span class="meta-dot">&bull;</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i>
+                            <span id="post-reading-time">7 min read</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Image Hero -->
+            <div class="post-hero-image-container">
+                <img id="post-hero-image" src="../../images/tech-blog.png" alt=".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development" class="post-hero-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Post Content Layout (TOC + Article Body) -->
+    <main class="section bg-light">
+        <div class="container post-layout">
+
+            <!-- Sticky Sidebar: Table of Contents & Social Share -->
+            <aside class="post-sidebar">
+                <div class="sticky-sidebar-inner">
+
+                    <div class="toc-card" id="toc-container">
+                        <h3><i class="fas fa-list-ol" aria-hidden="true"></i> Table of Contents</h3>
+                        <ul id="toc-list" class="toc-list">
+                            <li class="toc-item toc-h2"><a href="#the-evolution-of-net">The Evolution of .NET</a></li>
+                            <li class="toc-item toc-h2"><a href="#why-ai-matters-for-net-developers">Why AI Matters for .NET Developers</a></li>
+                            <li class="toc-item toc-h2"><a href="#ai-technologies-available-in-the-net-ecosystem">AI Technologies Available in the .NET Ecosystem</a></li>
+                            <li class="toc-item toc-h3"><a href="#1-microsoft-extensions-ai">1. Microsoft.Extensions.AI</a></li>
+                            <li class="toc-item toc-h3"><a href="#2-semantic-kernel">2. Semantic Kernel</a></li>
+                            <li class="toc-item toc-h3"><a href="#3-azure-ai-services">3. Azure AI Services</a></li>
+                            <li class="toc-item toc-h3"><a href="#4-ml-net">4. ML.NET</a></li>
+                            <li class="toc-item toc-h2"><a href="#ai-assisted-development">AI-Assisted Development</a></li>
+                            <li class="toc-item toc-h2"><a href="#real-world-applications">Real-World Applications</a></li>
+                            <li class="toc-item toc-h3"><a href="#intelligent-chatbots">Intelligent Chatbots</a></li>
+                            <li class="toc-item toc-h3"><a href="#document-processing">Document Processing</a></li>
+                            <li class="toc-item toc-h3"><a href="#recommendation-systems">Recommendation Systems</a></li>
+                            <li class="toc-item toc-h3"><a href="#predictive-analytics">Predictive Analytics</a></li>
+                            <li class="toc-item toc-h3"><a href="#healthcare">Healthcare</a></li>
+                            <li class="toc-item toc-h3"><a href="#finance">Finance</a></li>
+                            <li class="toc-item toc-h2"><a href="#best-practices-for-integrating-ai-into-net-applications">Best Practices for Integrating AI into .NET Applications</a></li>
+                            <li class="toc-item toc-h2"><a href="#skills-every-net-developer-should-learn">Skills Every .NET Developer Should Learn</a></li>
+                            <li class="toc-item toc-h2"><a href="#challenges-of-ai-adoption">Challenges of AI Adoption</a></li>
+                            <li class="toc-item toc-h2"><a href="#the-future-of-net-and-ai">The Future of .NET and AI</a></li>
+                            <li class="toc-item toc-h2"><a href="#conclusion">Conclusion</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Share Article Card -->
+                    <div class="share-card">
+                        <h3><i class="fas fa-share-alt" aria-hidden="true"></i> Share Article</h3>
+                        <div class="share-buttons">
+                            <a href="#" id="share-linkedin" target="_blank" rel="noopener" class="share-btn linkedin-btn" aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                            </a>
+                            <a href="#" id="share-twitter" target="_blank" rel="noopener" class="share-btn twitter-btn" aria-label="Share on Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i> Twitter
+                            </a>
+                            <button id="share-copy" class="share-btn copy-btn" type="button" aria-label="Copy Article Link">
+                                <i class="fas fa-link" aria-hidden="true"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Article Body Content -->
+            <article class="post-article-content">
+                <div id="post-body" class="markdown-body">
+<p>Artificial Intelligence (AI) is reshaping the software development landscape, and the .NET ecosystem is evolving alongside it. Once known primarily as a powerful framework for building enterprise applications, APIs, desktop software, and cloud services, .NET has become an excellent platform for integrating intelligent features into modern applications. From AI-powered chatbots and recommendation systems to code generation and predictive analytics, developers can now build smarter applications faster than ever before.</p>
+<p>In this article, we&#39;ll explore how AI is influencing the evolution of .NET, the tools available for developers, practical use cases, and the skills every .NET developer should learn to stay relevant in the AI era.</p>
+<hr>
+<h2 id="the-evolution-of-net">The Evolution of .NET</h2>
+<p>Since its introduction in 2002, Microsoft&#39;s .NET framework has continuously evolved. What started as a Windows-focused framework has transformed into a modern, open-source, cross-platform development platform.</p>
+<p>Some major milestones include:</p>
+<ul>
+<li>Introduction of .NET Core for cross-platform development.</li>
+<li>Open-source development with community contributions.</li>
+<li>Unified .NET platform (.NET 5, .NET 6, .NET 7, .NET 8, and newer releases).</li>
+<li>High-performance runtime improvements.</li>
+<li>Cloud-native development support.</li>
+<li>Seamless integration with Azure services.</li>
+<li>Growing support for AI and machine learning workloads.</li>
+</ul>
+<p>Today, .NET is no longer just a framework for building business applications. It has become an ecosystem capable of supporting intelligent software powered by modern AI technologies.</p>
+<hr>
+<h2 id="why-ai-matters-for-net-developers">Why AI Matters for .NET Developers</h2>
+<p>Artificial Intelligence is changing user expectations. Users no longer want applications that simply perform tasks—they expect software to understand natural language, make intelligent recommendations, automate repetitive work, and provide personalized experiences.</p>
+<p>For .NET developers, this creates exciting opportunities to build applications that:</p>
+<ul>
+<li>Understand user intent.</li>
+<li>Generate content automatically.</li>
+<li>Analyze large datasets.</li>
+<li>Predict future outcomes.</li>
+<li>Automate customer support.</li>
+<li>Improve productivity with AI-assisted development.</li>
+</ul>
+<p>Instead of replacing developers, AI acts as a powerful assistant that accelerates development and enhances application capabilities.</p>
+<hr>
+<h2 id="ai-technologies-available-in-the-net-ecosystem">AI Technologies Available in the .NET Ecosystem</h2>
+<p>The .NET ecosystem now offers several ways to integrate AI into applications.</p>
+<h3 id="1-microsoft-extensions-ai">1. Microsoft.Extensions.AI</h3>
+<p>Microsoft introduced <code>Microsoft.Extensions.AI</code> to simplify working with AI models in .NET applications. It provides common abstractions that allow developers to switch between different AI providers with minimal code changes.</p>
+<p>This makes applications more flexible and easier to maintain while reducing vendor lock-in.</p>
+<h3 id="2-semantic-kernel">2. Semantic Kernel</h3>
+<p>Semantic Kernel is Microsoft&#39;s SDK for building AI-powered applications. It helps developers combine large language models (LLMs) with existing business logic.</p>
+<p>Key features include:</p>
+<ul>
+<li>Prompt management</li>
+<li>AI function orchestration</li>
+<li>Memory integration</li>
+<li>Plugin architecture</li>
+<li>Workflow automation</li>
+</ul>
+<p>Semantic Kernel is ideal for building intelligent assistants, enterprise chatbots, and AI automation systems.</p>
+<h3 id="3-azure-ai-services">3. Azure AI Services</h3>
+<p>Azure offers numerous AI services that integrate seamlessly with .NET applications.</p>
+<p>Popular services include:</p>
+<ul>
+<li>Speech recognition</li>
+<li>Text translation</li>
+<li>Computer vision</li>
+<li>Document intelligence</li>
+<li>Content moderation</li>
+<li>Language understanding</li>
+<li>Image generation</li>
+</ul>
+<p>These managed services allow developers to add advanced AI capabilities without building machine learning models from scratch.</p>
+<h3 id="4-ml-net">4. ML.NET</h3>
+<p>ML.NET enables developers to build, train, and deploy machine learning models using C#.</p>
+<p>It supports scenarios such as:</p>
+<ul>
+<li>Fraud detection</li>
+<li>Price prediction</li>
+<li>Recommendation engines</li>
+<li>Sentiment analysis</li>
+<li>Customer segmentation</li>
+<li>Demand forecasting</li>
+</ul>
+<p>Developers can create machine learning solutions without switching to Python, making it easier to stay within the .NET ecosystem.</p>
+<hr>
+<h2 id="ai-assisted-development">AI-Assisted Development</h2>
+<p>One of the biggest changes AI has brought to .NET development is AI-assisted coding.</p>
+<p>Modern AI coding assistants can:</p>
+<ul>
+<li>Generate boilerplate code</li>
+<li>Write unit tests</li>
+<li>Explain complex code</li>
+<li>Suggest refactoring</li>
+<li>Generate documentation</li>
+<li>Detect bugs</li>
+<li>Improve code quality</li>
+</ul>
+<p>Rather than replacing developers, these tools reduce repetitive work and allow teams to focus on architecture, business logic, and user experience.</p>
+<hr>
+<h2 id="real-world-applications">Real-World Applications</h2>
+<p>AI is already being used in many .NET applications.</p>
+<h3 id="intelligent-chatbots">Intelligent Chatbots</h3>
+<p>Businesses can create customer support bots capable of answering frequently asked questions, handling requests, and providing personalized responses.</p>
+<h3 id="document-processing">Document Processing</h3>
+<p>Organizations process thousands of invoices, contracts, and forms every day. AI can automatically extract structured information from these documents, reducing manual effort and improving accuracy.</p>
+<h3 id="recommendation-systems">Recommendation Systems</h3>
+<p>E-commerce applications built with ASP.NET Core can recommend products based on browsing history, purchasing behavior, and user preferences.</p>
+<h3 id="predictive-analytics">Predictive Analytics</h3>
+<p>Companies use machine learning to forecast sales, predict customer churn, optimize inventory, and improve business decision-making.</p>
+<h3 id="healthcare">Healthcare</h3>
+<p>AI assists healthcare providers by analyzing patient records, identifying trends, and supporting medical professionals with data-driven insights.</p>
+<h3 id="finance">Finance</h3>
+<p>Financial institutions use AI to detect fraud, assess credit risk, automate compliance checks, and identify suspicious transactions in real time.</p>
+<hr>
+<h2 id="best-practices-for-integrating-ai-into-net-applications">Best Practices for Integrating AI into .NET Applications</h2>
+<p>Adding AI to an application requires thoughtful planning.</p>
+<p>Some recommended practices include:</p>
+<ul>
+<li>Keep sensitive data secure.</li>
+<li>Validate AI-generated responses before using them in critical workflows.</li>
+<li>Monitor AI performance over time.</li>
+<li>Use prompt engineering carefully.</li>
+<li>Log AI interactions for debugging and auditing.</li>
+<li>Protect APIs with authentication and rate limiting.</li>
+<li>Cache AI responses when appropriate to reduce costs and improve performance.</li>
+</ul>
+<p>Responsible AI development also means considering fairness, privacy, and transparency in how AI systems make decisions.</p>
+<hr>
+<h2 id="skills-every-net-developer-should-learn">Skills Every .NET Developer Should Learn</h2>
+<p>As AI becomes a standard part of software development, .NET developers should expand their skill set.</p>
+<p>Key areas include:</p>
+<ul>
+<li>ASP.NET Core</li>
+<li>C#</li>
+<li>Entity Framework Core</li>
+<li>REST APIs</li>
+<li>Azure Cloud</li>
+<li>Azure AI Services</li>
+<li>Semantic Kernel</li>
+<li>Microsoft.Extensions.AI</li>
+<li>ML.NET</li>
+<li>Prompt engineering</li>
+<li>Vector databases</li>
+<li>Retrieval-Augmented Generation (RAG)</li>
+<li>Docker and Kubernetes</li>
+<li>GitHub Actions and CI/CD</li>
+</ul>
+<p>These skills will help developers build scalable, intelligent, and production-ready applications.</p>
+<hr>
+<h2 id="challenges-of-ai-adoption">Challenges of AI Adoption</h2>
+<p>While AI offers many advantages, it also introduces new challenges.</p>
+<p>Developers should be aware of:</p>
+<ul>
+<li>Hallucinated or inaccurate AI responses.</li>
+<li>Data privacy and compliance requirements.</li>
+<li>API usage costs.</li>
+<li>Latency for large AI requests.</li>
+<li>Ethical considerations.</li>
+<li>Model version changes.</li>
+<li>Security risks related to prompt injection or exposing sensitive information.</li>
+</ul>
+<p>Addressing these challenges requires careful design, testing, and ongoing monitoring.</p>
+<hr>
+<h2 id="the-future-of-net-and-ai">The Future of .NET and AI</h2>
+<p>The future of .NET is closely connected with AI. Microsoft continues to invest heavily in AI tooling, cloud services, and developer productivity. As AI models become more capable, developers will increasingly build applications that combine traditional business logic with intelligent features.</p>
+<p>We can expect tighter integration between .NET and AI frameworks, better support for agentic workflows, improved development tools, and broader adoption of AI-powered automation across industries. Developers who understand both .NET and AI will be well-positioned to create innovative solutions that deliver real business value.</p>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>The evolution of .NET with AI marks a significant step forward for software development. AI is no longer an optional enhancement—it is becoming a core capability in modern applications. By embracing technologies such as <code>Microsoft.Extensions.AI</code>, <code>Semantic Kernel</code>, <code>Azure AI Services</code>, and <code>ML.NET</code>, developers can build smarter, more efficient, and more engaging software.</p>
+<p>For .NET developers, learning AI is not about replacing existing expertise but expanding it. Strong fundamentals in C#, ASP.NET Core, cloud development, and software architecture remain essential. AI adds another powerful tool to that foundation, enabling developers to solve more complex problems and deliver richer user experiences.</p>
+<p>The combination of .NET&#39;s mature ecosystem and the rapid advancement of AI creates exciting opportunities for developers willing to adapt and learn. Whether you&#39;re building enterprise applications, SaaS platforms, or personal projects, integrating AI into your .NET toolkit can help you create software that is more intelligent, more responsive, and better prepared for the future.</p>
+
+                </div>
+
+                <!-- Previous / Next Navigation Cards -->
+                <div class="post-nav-container">
+                    <div class="nav-btn-wrapper">
+                        <a href="../../posts/building-my-portfolio-with-github-pages/" class="nav-card prev-card">
+                            <span class="nav-label"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous Article</span>
+                            <span class="nav-title">Building My Portfolio with GitHub Pages</span>
+                        </a>
+                    </div>
+                    <div class="nav-btn-wrapper"></div>
+                </div>
+
+                <section class="related-posts-section" id="related-posts-section">
+                    <h3 class="related-section-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Related Articles</h3>
+                    <div class="projects-grid" id="related-posts">
+                            <div class="project-card blog-card fade-in visible">
+                                <div class="blog-card-image-wrapper">
+                                    <img src="../../images/tech-blog.png" alt="Building My Portfolio with GitHub Pages" class="blog-card-image">
+                                </div>
+                                <div class="blog-card-body">
+                                    <div class="blog-card-meta">
+                                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Jul 25, 2026</span>
+                                    </div>
+                                    <h4 class="blog-card-title">
+                                        <a href="../../posts/building-my-portfolio-with-github-pages/">Building My Portfolio with GitHub Pages</a>
+                                    </h4>
+                                </div>
+                            </div>
+                    </div>
+                </section>
+
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yash Prajapati. All rights reserved. | .NET Developer & Solution Architect</p>
+        </div>
+    </footer>
+
+    <!-- Vendored Markdown renderer (no unpinned CDN dependency) -->
+    <script src="../../js/vendor/marked.min.js"></script>
+    <!-- Prism.js Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+
+    <script src="../../script.js"></script>
+    <script src="../../posts/fallback.js"></script>
+    <script src="../../js/content.js"></script>
+    <script src="../../js/post.js"></script>
+    <script>
+        window.__POST__ = {"slug":"dotnet-evolution-with-ai","title":".NET Evolution with AI: How Artificial Intelligence Is Transforming Modern .NET Development","tags":[".NET","AI","Semantic Kernel","C#","Azure AI","ML.NET"],"related":[{"title":"Building My Portfolio with GitHub Pages","slug":"building-my-portfolio-with-github-pages","date":"2026-07-25","author":"Yash Prajapati","readingTime":"6 min read","featuredImage":"../../images/tech-blog.png","description":"A comprehensive technical breakdown on how I engineered a modern, responsive, and SEO-optimized .NET developer portfolio using GitHub Pages, Markdown, and custom CSS.","tags":[".NET","GitHub Pages","WebDev","Architecture","CSS3"],"category":"Web Development","url":"../../posts/building-my-portfolio-with-github-pages/","wordCount":454}]};
+    </script>
+</body>
+
+</html>

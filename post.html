@@ -4,20 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the stored theme before first paint (prevents dark-mode flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { /* private mode */ }
+        })();
+    </script>
+
+    <!-- build:head -->
     <title>Article | Yash Prajapati</title>
     <meta name="description" content="Technical article by Yash Prajapati - Senior .NET Developer & Solution Architect.">
     <meta name="author" content="Yash Prajapati">
+    <link rel="canonical" href="https://ysprajapti.github.io/ysprajapti/blog.html">
+    <link rel="alternate" type="application/rss+xml" title="Yash Prajapati Technical Blog" href="rss.xml">
 
-    <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ysprajapti.github.io/ysprajapti/blog.html">
     <meta property="og:title" content="Article | Yash Prajapati">
     <meta property="og:description" content="Technical article by Yash Prajapati.">
-    <meta property="og:image" content="https://ysprajapti.github.io/images/tech-blog.png">
+    <meta property="og:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
 
-    <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ysprajapti.github.io/ysprajapti/blog.html">
     <meta property="twitter:title" content="Article | Yash Prajapati">
     <meta property="twitter:description" content="Technical article by Yash Prajapati.">
+    <meta property="twitter:image" content="https://ysprajapti.github.io/ysprajapti/images/tech-blog.png">
+    <!-- /build:head -->
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +44,7 @@
         rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Prism.js Syntax Highlighting CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
     <link rel="stylesheet" href="style.css">
@@ -37,7 +54,7 @@
     <nav class="navbar">
         <div class="container nav-content">
             <a href="index.html#home" class="logo">Yash <span>Prajapati</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="index.html#home">Home</a></li>
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#skills">Skills</a></li>
@@ -47,11 +64,12 @@
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
             <button class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
-                <i class="fas fa-sun"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
             </button>
-            <div class="menu-btn" aria-label="Toggle navigation menu">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
@@ -61,31 +79,41 @@
         <div class="glow-orb orb-1"></div>
 
         <div class="container post-header-content">
-            <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Articles</a>
+            <a href="blog.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to All Articles</a>
 
+            <!-- build:tags -->
             <div class="post-meta-badges" id="post-tags">
                 <!-- Tag badges injected by js/post.js -->
             </div>
+            <!-- /build:tags -->
 
+            <!-- build:title -->
             <h1 id="post-title" class="post-header-title">Loading Article...</h1>
+            <!-- /build:title -->
 
             <div class="post-author-bar">
                 <div class="author-avatar">
                     <img src="img-2.png" alt="Yash Prajapati Avatar" class="author-img">
                 </div>
                 <div class="author-info">
+                    <!-- build:author -->
                     <span id="post-author" class="author-name">Yash Prajapati</span>
+                    <!-- /build:author -->
                     <div class="post-date-row">
-                        <span><i class="far fa-calendar-alt"></i> <span id="post-date">July 25, 2026</span></span>
+                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i>
+                            <!-- build:date --><span id="post-date">July 25, 2026</span><!-- /build:date --></span>
                         <span class="meta-dot">&bull;</span>
-                        <span><i class="far fa-clock"></i> <span id="post-reading-time">5 min read</span></span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i>
+                            <!-- build:reading --><span id="post-reading-time">5 min read</span><!-- /build:reading --></span>
                     </div>
                 </div>
             </div>
 
             <!-- Featured Image Hero -->
             <div class="post-hero-image-container">
+                <!-- build:hero -->
                 <img id="post-hero-image" src="images/tech-blog.png" alt="Article Featured Image" class="post-hero-img">
+                <!-- /build:hero -->
             </div>
         </div>
     </header>
@@ -93,31 +121,32 @@
     <!-- Main Post Content Layout (TOC + Article Body) -->
     <main class="section bg-light">
         <div class="container post-layout">
-            
+
             <!-- Sticky Sidebar: Table of Contents & Social Share -->
             <aside class="post-sidebar">
                 <div class="sticky-sidebar-inner">
-                    
-                    <!-- Table of Contents -->
+
+                    <!-- build:toc -->
                     <div class="toc-card" id="toc-container">
-                        <h3><i class="fas fa-list-ol"></i> Table of Contents</h3>
+                        <h3><i class="fas fa-list-ol" aria-hidden="true"></i> Table of Contents</h3>
                         <ul id="toc-list" class="toc-list">
                             <!-- Injected by js/post.js -->
                         </ul>
                     </div>
+                    <!-- /build:toc -->
 
                     <!-- Share Article Card -->
                     <div class="share-card">
-                        <h3><i class="fas fa-share-alt"></i> Share Article</h3>
+                        <h3><i class="fas fa-share-alt" aria-hidden="true"></i> Share Article</h3>
                         <div class="share-buttons">
-                            <a href="#" id="share-linkedin" target="_blank" class="share-btn linkedin-btn" aria-label="Share on LinkedIn">
-                                <i class="fab fa-linkedin"></i> LinkedIn
+                            <a href="#" id="share-linkedin" target="_blank" rel="noopener" class="share-btn linkedin-btn" aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
                             </a>
-                            <a href="#" id="share-twitter" target="_blank" class="share-btn twitter-btn" aria-label="Share on Twitter">
-                                <i class="fab fa-twitter"></i> Twitter
+                            <a href="#" id="share-twitter" target="_blank" rel="noopener" class="share-btn twitter-btn" aria-label="Share on Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i> Twitter
                             </a>
-                            <button id="share-copy" class="share-btn copy-btn" aria-label="Copy Article Link">
-                                <i class="fas fa-link"></i> Copy Link
+                            <button id="share-copy" class="share-btn copy-btn" type="button" aria-label="Copy Article Link">
+                                <i class="fas fa-link" aria-hidden="true"></i> Copy Link
                             </button>
                         </div>
                     </div>
@@ -127,27 +156,30 @@
 
             <!-- Article Body Content -->
             <article class="post-article-content">
+                <!-- build:body -->
                 <div id="post-body" class="markdown-body">
                     <!-- Markdown rendered HTML injected here by js/post.js -->
                     <div class="loading-spinner">
-                        <i class="fas fa-spinner fa-spin"></i>
+                        <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
                         <p>Loading article content...</p>
                     </div>
                 </div>
+                <!-- /build:body -->
 
                 <!-- Previous / Next Navigation Cards -->
                 <div class="post-nav-container">
-                    <div id="prev-post-btn" class="nav-btn-wrapper"></div>
-                    <div id="next-post-btn" class="nav-btn-wrapper"></div>
+                    <!-- build:prev --><div id="prev-post-btn" class="nav-btn-wrapper"></div><!-- /build:prev -->
+                    <!-- build:next --><div id="next-post-btn" class="nav-btn-wrapper"></div><!-- /build:next -->
                 </div>
 
-                <!-- Related Articles Section -->
+                <!-- build:related -->
                 <section class="related-posts-section" id="related-posts-section">
-                    <h3 class="related-section-title"><i class="fas fa-layer-group"></i> Related Articles</h3>
+                    <h3 class="related-section-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Related Articles</h3>
                     <div class="projects-grid" id="related-posts">
                         <!-- Injected dynamically by js/post.js -->
                     </div>
                 </section>
+                <!-- /build:related -->
 
             </article>
 
@@ -160,13 +192,16 @@
         </div>
     </footer>
 
-    <!-- External Libraries: Marked.js & Prism.js -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Vendored Markdown renderer (no unpinned CDN dependency) -->
+    <script src="js/vendor/marked.min.js"></script>
+    <!-- Prism.js Syntax Highlighting -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
 
     <script src="script.js"></script>
+    <script src="posts/fallback.js"></script>
+    <script src="js/content.js"></script>
     <script src="js/post.js"></script>
 </body>
 
